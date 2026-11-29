@@ -4055,19 +4055,6 @@
 "schedule": "L-D: 24H",
 "sign": "COOP. VIRGEN OLIVA"
 },
-"10542": {
-"address": "PLAZA CALVARIO, 13",
-"ccaaId": "10",
-"lat": 39.280861,
-"locality": "SOLLANA",
-"lon": -0.383417,
-"municipality": "Sollana",
-"postalCode": "46430",
-"province": "VALENCIA / VALÈNCIA",
-"provinceId": "46",
-"schedule": "L-V: 07:00-21:00; S: 07:00-15:00; D: 08:00-13:30",
-"sign": "E.S.VISA"
-},
 "10543": {
 "address": "CARRERA GENERAL LAS GALLETAS Nº2 KM4, 2",
 "ccaaId": "05",
@@ -13557,19 +13544,6 @@
 "provinceId": "23",
 "schedule": "L-D: 24H",
 "sign": "SHELL"
-},
-"11578": {
-"address": "CARRETERA OU402 KM. 20",
-"ccaaId": "12",
-"lat": 42.306556,
-"locality": "FRIEIRA (A)",
-"lon": -8.070833,
-"municipality": "Castrelo de Miño",
-"postalCode": "32430",
-"province": "OURENSE",
-"provinceId": "32",
-"schedule": "L-S: 08:30-21:00",
-"sign": "REPSOL"
 },
 "11579": {
 "address": "CARRETERA GR4302  CIJUELA - CHIMENEAS, JUNTO A92 KM. 225",
@@ -64947,6 +64921,19 @@
 "schedule": "L-D: 24H",
 "sign": "PLENERGY"
 },
+"16336": {
+"address": "CARRETERA NA-132 KM. 2",
+"ccaaId": "15",
+"lat": 42.653583,
+"locality": "LEGARDETA",
+"lon": -2.004667,
+"municipality": "Villatuerta",
+"postalCode": "31292",
+"province": "NAVARRA",
+"provinceId": "31",
+"schedule": "L-D: 24H",
+"sign": "TRUEBA ENERGY"
+},
 "16337": {
 "address": "CALLE REAL, 22",
 "ccaaId": "05",
@@ -97434,19 +97421,6 @@
 "schedule": "L-D: 06:00-00:00",
 "sign": "BERMUDEZ"
 },
-"4387": {
-"address": "CR CM-1002 P.K. 26,70 D",
-"ccaaId": "07",
-"lat": 40.798111,
-"locality": "VIÑUELAS",
-"lon": -3.345389,
-"municipality": "Viñuelas",
-"postalCode": "19183",
-"province": "GUADALAJARA",
-"provinceId": "19",
-"schedule": "L: 07:30-21:00; M-D: 07:30-21:00",
-"sign": "(SIN RÓTULO)"
-},
 "4388": {
 "address": "CL/ TOLEDO 85 (C-400 km 30,7)",
 "ccaaId": "07",
@@ -106974,6 +106948,19 @@
 "province": "ALBACETE",
 "provinceId": "02",
 "schedule": "L-D: 07:00-23:00",
+"sign": "REPSOL"
+},
+"5285": {
+"address": "CARRETERA N-320 KM. 164",
+"ccaaId": "07",
+"lat": 40.234444,
+"locality": "VILLAR DE DOMINGO GARCIA",
+"lon": -2.290667,
+"municipality": "Villar de Domingo García",
+"postalCode": "16840",
+"province": "CUENCA",
+"provinceId": "16",
+"schedule": "L-D: 08:00-22:00",
 "sign": "REPSOL"
 },
 "5286": {
@@ -130711,7 +130698,7 @@
 "postalCode": "10750",
 "province": "CÁCERES",
 "provinceId": "10",
-"schedule": "L-D: 10:30-15:00 y 19:00-22:00",
+"schedule": "L-D: 10:30-15:00 y 18:30-21:30",
 "sign": "REPSOL"
 },
 "7524": {
