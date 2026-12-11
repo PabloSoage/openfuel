@@ -16,6 +16,7 @@ Standard library only. Output is deterministic (sorted keys, gzip mtime 0), so a
 re-run of the same day produces no diff.
 """
 import argparse
+import concurrent.futures
 import datetime as dt
 import gzip
 import json
@@ -28,6 +29,12 @@ import urllib.request
 from zoneinfo import ZoneInfo
 
 BASE = "https://energia.serviciosmin.gob.es/ServiciosRestCarburantes/PreciosCarburantes"
+GEOPORTAL = "https://geoportalgasolineras.es/geoportal/rest"
+INTERMEDIATE = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+    "enrich",
+    "fnmt-ac-componentes-informaticos.pem",
+)
 USER_AGENT = "openfuel-archive (+https://github.com/PabloSoage/openfuel)"
 CATCH_UP_DAYS = 7
 # Seconds between attempts, about 12 minutes in all, for whatever else goes wrong.
@@ -44,6 +51,8 @@ def tls_context():
     """
     ctx = ssl.create_default_context()
     ctx.set_ciphers("ECDHE+AESGCM:ECDHE+CHACHA20:AES256-GCM-SHA384:AES128-GCM-SHA256")
+    if os.path.exists(INTERMEDIATE):
+        ctx.load_verify_locations(cafile=INTERMEDIATE)
     return ctx
 
 
@@ -80,6 +89,24 @@ STATION_FIELDS = {
     "schedule": "Horario",
 }
 
+GEOPORTAL_PRODUCTS = (
+    (4, "GOA"), (5, "GOA_PREMIUM"), (1, "G95E5"), (23, "G95E10"), (20, "G95E5_PREMIUM"),
+    (3, "G98E5"), (21, "G98E10"), (8, "BIODIESEL"), (6, "GOB"), (17, "GLP"),
+    (18, "GNC"), (19, "GNL"), (27, "DIESEL_RENOVABLE"), (26, "ADBLUE"), (25, "G95E85"),
+    (16, "BIOETANOL"), (22, "HIDROGENO"), (24, "G95E25"), (28, "GASOLINA_RENOVABLE"),
+    (31, "BIOGAS_GNC"), (32, "BIOGAS_GNL"),
+)
+
+PROVINCE_CCAA = {
+    "01": "16", "02": "07", "03": "10", "04": "01", "05": "08", "06": "11", "07": "04", "08": "09",
+    "09": "08", "10": "11", "11": "01", "12": "10", "13": "07", "14": "01", "15": "12", "16": "07",
+    "17": "09", "18": "01", "19": "07", "20": "16", "21": "01", "22": "02", "23": "01", "24": "08",
+    "25": "09", "26": "17", "27": "12", "28": "13", "29": "01", "30": "14", "31": "15", "32": "12",
+    "33": "03", "34": "08", "35": "05", "36": "12", "37": "08", "38": "05", "39": "06", "40": "08",
+    "41": "01", "42": "08", "43": "09", "44": "02", "45": "07", "46": "10", "47": "08", "48": "16",
+    "49": "08", "50": "02", "51": "18", "52": "19",
+}
+
 README = """# openfuel archive
 
 Daily snapshots of the prices of every road fuel station in Spain, from the official
@@ -103,12 +130,12 @@ def number(raw):
         return None
 
 
-def fetch(day):
+def fetch(day, timeout=120, retry_waits=RETRY_WAITS):
     url = f"{BASE}/EstacionesTerrestresHist/{day.strftime('%d-%m-%Y')}"
     req = urllib.request.Request(url, headers={"Accept": "application/json", "User-Agent": USER_AGENT})
-    for attempt, wait in enumerate((*RETRY_WAITS, None), start=1):
+    for attempt, wait in enumerate((*retry_waits, None), start=1):
         try:
-            with urllib.request.urlopen(req, timeout=120, context=CTX) as resp:
+            with urllib.request.urlopen(req, timeout=timeout, context=CTX) as resp:
                 body = resp.read().decode("utf-8-sig")
             break
         except urllib.error.HTTPError as e:
@@ -125,6 +152,79 @@ def fetch(day):
     if data.get("ResultadoConsulta", "OK") != "OK":
         raise RuntimeError(f"ResultadoConsulta={data.get('ResultadoConsulta')}")
     return data
+
+
+def fetch_geoportal():
+    """Fetch current prices and station metadata from the geoportal (52 provinces x 21 products)."""
+    url = f"{GEOPORTAL}/busquedaEstaciones"
+    tasks = [(f"{pid:02d}", prod_id, fuel_key) for pid in range(1, 53) for prod_id, fuel_key in GEOPORTAL_PRODUCTS]
+
+    def fetch_one(task):
+        pid, prod_id, fuel_key = task
+        payload = json.dumps({"tipoEstacion": "EESS", "idProvincia": pid, "idProducto": str(prod_id)}).encode("utf-8")
+        req = urllib.request.Request(
+            url,
+            data=payload,
+            headers={
+                "Content-Type": "application/json; charset=UTF-8",
+                "Accept": "application/json",
+                "User-Agent": USER_AGENT,
+            },
+        )
+        for attempt, wait in enumerate((3, 10, None), start=1):
+            try:
+                with urllib.request.urlopen(req, timeout=60, context=CTX) as resp:
+                    data = json.loads(resp.read().decode("utf-8-sig"))
+                return pid, fuel_key, data.get("estaciones") or []
+            except urllib.error.HTTPError as e:
+                if e.code < 500 or wait is None:
+                    raise
+                error = f"HTTP {e.code}"
+            except OSError as e:
+                if wait is None:
+                    raise
+                error = str(getattr(e, "reason", e))
+            print(f"geoportal {pid}/{fuel_key}: attempt {attempt} failed ({error}), retrying in {wait} s", file=sys.stderr)
+            time.sleep(wait)
+
+    fuels, stations = {}, {}
+    latest_ts = None
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+        for pid, fuel_key, items in pool.map(fetch_one, tasks):
+            for item in items:
+                e = item.get("estacion") or {}
+                sid = str(e.get("id") or "").strip()
+                lat, lon = e.get("coordenadaY_dec"), e.get("coordenadaX_dec")
+                if not sid or lat is None or lon is None:
+                    continue
+                if sid not in stations:
+                    stations[sid] = {
+                        "sign": (e.get("rotulo") or "").strip(),
+                        "address": (e.get("direccion") or "").strip(),
+                        "locality": (e.get("localidad") or "").strip(),
+                        "municipality": (e.get("municipio") or "").strip(),
+                        "province": (e.get("provincia") or "").strip(),
+                        "provinceId": pid,
+                        "ccaaId": PROVINCE_CCAA[pid],
+                        "postalCode": (e.get("codPostal") or "").strip(),
+                        "schedule": (e.get("horario") or "").strip(),
+                        "lat": float(lat),
+                        "lon": float(lon),
+                    }
+                price = item.get("precio")
+                if isinstance(price, (int, float)) and price > 0:
+                    fuels.setdefault(fuel_key, {})[sid] = float(price)
+                fp, hp = (e.get("fechaPvp") or "").strip(), (e.get("horaPvp") or "").strip()
+                if fp and hp:
+                    try:
+                        ts = dt.datetime.strptime(f"{fp} {hp}", "%d/%m/%Y %H:%M")
+                        if latest_ts is None or ts > latest_ts:
+                            latest_ts = ts
+                    except ValueError:
+                        pass
+
+    published = (latest_ts or dt.datetime.now(ZoneInfo("Europe/Madrid"))).strftime("%d/%m/%Y %H:%M:%S")
+    return published, fuels, stations
 
 
 def convert(data):
@@ -173,18 +273,40 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--out", required=True, help="checkout of the archive branch")
     parser.add_argument("--date", help="dd-mm-yyyy; default: yesterday in Europe/Madrid, plus missing days")
+    parser.add_argument("--source", choices=("auto", "official", "geoportal"), default="auto",
+                        help="data source (default: auto, falls back to geoportal if official is unreachable)")
     args = parser.parse_args()
+
+    today = dt.datetime.now(ZoneInfo("Europe/Madrid")).date()
+    if args.source == "geoportal":
+        published, fuels, stations = fetch_geoportal()
+        return write_snapshot(args.out, today, published, fuels, stations, current=True)
 
     if args.date:
         days = [dt.datetime.strptime(args.date, "%d-%m-%Y").date()]
+        prefetched = {}
     else:
-        days = missing_days(args.out, dt.datetime.now(ZoneInfo("Europe/Madrid")).date() - dt.timedelta(days=1))
+        days = missing_days(args.out, today - dt.timedelta(days=1))
+        prefetched = {}
+        if args.source == "auto":
+            try:
+                prefetched[days[0]] = fetch(days[0], timeout=25, retry_waits=())
+            except urllib.error.HTTPError as e:
+                if e.code < 500:
+                    raise
+                print(f"official endpoint returned HTTP {e.code}, falling back to geoportal for {today}", file=sys.stderr)
+                published, fuels, stations = fetch_geoportal()
+                return write_snapshot(args.out, today, published, fuels, stations, current=True)
+            except OSError as e:
+                print(f"official endpoint unreachable ({getattr(e, 'reason', e)}), falling back to geoportal for {today}", file=sys.stderr)
+                published, fuels, stations = fetch_geoportal()
+                return write_snapshot(args.out, today, published, fuels, stations, current=True)
 
     # One day failing must not cost the others: write what can be written, then fail the run.
     failed = []
     for day in days:
         try:
-            if archive(args.out, day, current=not args.date and day == days[-1]) != 0:
+            if archive(args.out, day, current=not args.date and day == days[-1], data=prefetched.get(day)) != 0:
                 failed.append(day)
         except Exception as e:  # reported below, and the run still fails
             print(f"{day}: {e}", file=sys.stderr)
@@ -195,16 +317,21 @@ def main():
     return 0
 
 
-def archive(out, day, current):
+def archive(out, day, current, data=None):
     """Writes one day. Only the latest day (`current`) may rewrite stations.json."""
-    data = fetch(day)
+    if data is None:
+        data = fetch(day)
     fuels, stations = convert(data)
+    return write_snapshot(out, day, data.get("Fecha"), fuels, stations, current)
+
+
+def write_snapshot(out, day, published, fuels, stations, current):
     if not stations:
         print(f"{day}: empty response, nothing written", file=sys.stderr)
         return 2
 
     payload = json.dumps(
-        {"date": day.isoformat(), "published": data.get("Fecha"), "fuels": fuels},
+        {"date": day.isoformat(), "published": published, "fuels": fuels},
         ensure_ascii=False, sort_keys=True, separators=(",", ":"),
     ).encode("utf-8")
     path = price_path(out, day)

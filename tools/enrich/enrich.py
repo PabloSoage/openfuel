@@ -78,25 +78,50 @@ def get(url, timeout=60):
         return json.loads(resp.read().decode("utf-8-sig"))
 
 
-# The station list is the one request the whole run depends on, so it gets about
-# 12 minutes of retries on top of the cipher fix above.
-OFFICIAL_RETRY_WAITS = (30, 60, 120, 240, 300)
+def post_json(url, payload, timeout=60):
+    req = urllib.request.Request(
+        url,
+        data=json.dumps(payload).encode("utf-8"),
+        headers={
+            "Content-Type": "application/json; charset=UTF-8",
+            "Accept": "application/json",
+            "User-Agent": USER_AGENT,
+        },
+    )
+    with urllib.request.urlopen(req, timeout=timeout, context=CTX) as resp:
+        return json.loads(resp.read().decode("utf-8-sig"))
 
 
-def get_official():
-    for attempt, wait in enumerate((*OFFICIAL_RETRY_WAITS, None), start=1):
-        try:
-            return get(OFFICIAL, timeout=180)
-        except urllib.error.HTTPError as e:
-            if e.code < 500 or wait is None:
-                raise
-            error = f"HTTP {e.code}"
-        except OSError as e:  # URLError, connection reset, timeout
-            if wait is None:
-                raise
-            error = str(getattr(e, "reason", e))
-        print(f"station list: attempt {attempt} failed ({error}), retrying in {wait} s", file=sys.stderr)
-        time.sleep(wait)
+def get_stations():
+    """Fetch every station (IDEESS, rotulo) from the geoportal across all 52 provinces."""
+    url = f"{GEOPORTAL}/busquedaEstaciones"
+
+    def fetch_province(pid):
+        body = {"tipoEstacion": "EESS", "idProvincia": f"{pid:02d}"}
+        for attempt, wait in enumerate((5, 15, None), start=1):
+            try:
+                data = post_json(url, body, timeout=60)
+                return data.get("estaciones") or []
+            except urllib.error.HTTPError as e:
+                if e.code < 500 or wait is None:
+                    raise
+                error = f"HTTP {e.code}"
+            except OSError as e:
+                if wait is None:
+                    raise
+                error = str(getattr(e, "reason", e))
+            print(f"province {pid:02d}: attempt {attempt} failed ({error}), retrying in {wait} s", file=sys.stderr)
+            time.sleep(wait)
+
+    stations = {}
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+        for items in pool.map(fetch_province, range(1, 53)):
+            for item in items:
+                e = item.get("estacion") or {}
+                sid = str(e.get("id") or "").strip()
+                if sid and sid not in stations:
+                    stations[sid] = (e.get("rotulo") or "").strip()
+    return sorted(stations.items())
 
 
 def normalise(sign):
@@ -199,10 +224,7 @@ def main():
     now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M")
 
     classify, wrong_logo = load_brands()
-    stations = [
-        (s["IDEESS"].strip(), s.get("Rótulo") or "")
-        for s in get_official()["ListaEESSPrecio"] if (s.get("IDEESS") or "").strip()
-    ]
+    stations = get_stations()
     if args.limit:
         stations = stations[: args.limit]
     current = {sid for sid, _ in stations}
