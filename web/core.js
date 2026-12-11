@@ -2,7 +2,7 @@
 // The data files (tax-schedule.json, brands.json, fuel-products.json) are the
 // same ones the Android app embeds, copied next to this file by the pages workflow.
 
-export const OFFICIAL = 'https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes';
+export const OFFICIAL = 'https://energia.serviciosmin.gob.es/ServiciosRestCarburantes/PreciosCarburantes';
 
 // key, API price field, IDProducto (history), excise epígrafe, en, es, pickable
 export const FUELS = [

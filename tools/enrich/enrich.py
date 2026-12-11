@@ -40,7 +40,7 @@ import unicodedata
 import urllib.error
 import urllib.request
 
-OFFICIAL = "https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/"
+OFFICIAL = "https://energia.serviciosmin.gob.es/ServiciosRestCarburantes/PreciosCarburantes/EstacionesTerrestres/"
 GEOPORTAL = "https://geoportalgasolineras.es/geoportal/rest"
 USER_AGENT = "openfuel-enrich (+https://github.com/PabloSoage/openfuel)"
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

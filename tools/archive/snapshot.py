@@ -27,7 +27,7 @@ import urllib.error
 import urllib.request
 from zoneinfo import ZoneInfo
 
-BASE = "https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes"
+BASE = "https://energia.serviciosmin.gob.es/ServiciosRestCarburantes/PreciosCarburantes"
 USER_AGENT = "openfuel-archive (+https://github.com/PabloSoage/openfuel)"
 CATCH_UP_DAYS = 7
 # Seconds between attempts, about 12 minutes in all, for whatever else goes wrong.

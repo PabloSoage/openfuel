@@ -5,7 +5,7 @@ import java.time.format.DateTimeFormatter
 
 /** Every URL the project talks to, verified on 2026-09-23 (openfuel-docs/research/01, 02). */
 object Endpoints {
-    const val OFFICIAL_BASE = "https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes"
+    const val OFFICIAL_BASE = "https://energia.serviciosmin.gob.es/ServiciosRestCarburantes/PreciosCarburantes"
     const val GEOPORTAL_BASE = "https://geoportalgasolineras.es/geoportal/rest"
     const val TAX_SCHEDULE =
         "https://raw.githubusercontent.com/PabloSoage/openfuel/main/core/src/main/resources/tax-schedule.json"

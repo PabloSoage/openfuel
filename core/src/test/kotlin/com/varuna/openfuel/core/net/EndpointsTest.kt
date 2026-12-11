@@ -5,7 +5,7 @@ import org.junit.Test
 import java.time.LocalDate
 
 class EndpointsTest {
-    private val base = "https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes"
+    private val base = "https://energia.serviciosmin.gob.es/ServiciosRestCarburantes/PreciosCarburantes"
 
     @Test fun `current by community and province, zero-padded`() {
         assertEquals("$base/EstacionesTerrestres/FiltroCCAA/05", Endpoints.currentCommunity("5"))
