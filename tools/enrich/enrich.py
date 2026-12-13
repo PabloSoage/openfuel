@@ -29,6 +29,7 @@ import base64
 import collections
 import concurrent.futures
 import datetime as dt
+import http.client
 import json
 import os
 import random
@@ -106,7 +107,7 @@ def get_stations():
                 if e.code < 500 or wait is None:
                     raise
                 error = f"HTTP {e.code}"
-            except OSError as e:
+            except (OSError, http.client.HTTPException, json.JSONDecodeError) as e:
                 if wait is None:
                     raise
                 error = str(getattr(e, "reason", e))

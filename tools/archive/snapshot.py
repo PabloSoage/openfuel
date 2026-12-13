@@ -19,6 +19,7 @@ import argparse
 import concurrent.futures
 import datetime as dt
 import gzip
+import http.client
 import json
 import os
 import ssl
@@ -142,7 +143,7 @@ def fetch(day, timeout=120, retry_waits=RETRY_WAITS):
             if e.code < 500 or wait is None:
                 raise
             error = f"HTTP {e.code}"
-        except OSError as e:  # URLError, connection reset, timeout
+        except (OSError, http.client.HTTPException) as e:  # URLError, connection reset, timeout, IncompleteRead
             if wait is None:
                 raise
             error = str(getattr(e, "reason", e))
@@ -180,7 +181,7 @@ def fetch_geoportal():
                 if e.code < 500 or wait is None:
                     raise
                 error = f"HTTP {e.code}"
-            except OSError as e:
+            except (OSError, http.client.HTTPException, json.JSONDecodeError) as e:
                 if wait is None:
                     raise
                 error = str(getattr(e, "reason", e))
@@ -297,7 +298,7 @@ def main():
                 print(f"official endpoint returned HTTP {e.code}, falling back to geoportal for {today}", file=sys.stderr)
                 published, fuels, stations = fetch_geoportal()
                 return write_snapshot(args.out, today, published, fuels, stations, current=True)
-            except OSError as e:
+            except (OSError, http.client.HTTPException, json.JSONDecodeError) as e:
                 print(f"official endpoint unreachable ({getattr(e, 'reason', e)}), falling back to geoportal for {today}", file=sys.stderr)
                 published, fuels, stations = fetch_geoportal()
                 return write_snapshot(args.out, today, published, fuels, stations, current=True)
