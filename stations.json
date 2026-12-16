@@ -2105,19 +2105,6 @@
 "schedule": "L-D: 24H",
 "sign": "SIN ROTULO"
 },
-"10203": {
-"address": "CARRETERA N-521 KM. 107,50",
-"ccaaId": "11",
-"lat": 39.47875,
-"locality": "SALORINO",
-"lon": -7.000083,
-"municipality": "Salorino",
-"postalCode": "10570",
-"province": "CÁCERES",
-"provinceId": "10",
-"schedule": "L: 07:00-23:00",
-"sign": "ES SALORINO"
-},
 "10204": {
 "address": "PARC GABRIEL RAMOS BEJARANO 110 C, 110",
 "ccaaId": "01",
@@ -6161,6 +6148,19 @@
 "schedule": "L-D: 24H",
 "sign": "E.S.HNOS.BLAZQUEZ SL"
 },
+"10656": {
+"address": "POLIGONO BASARTE, 6",
+"ccaaId": "16",
+"lat": 43.178083,
+"locality": "AZPEITIA",
+"lon": -2.291139,
+"municipality": "Azpeitia",
+"postalCode": "20730",
+"province": "GIPUZKOA",
+"provinceId": "20",
+"schedule": "L-D: 24H",
+"sign": "URKIDE"
+},
 "10657": {
 "address": "CAMINO VILLAESPESA S/N APDO.217",
 "ccaaId": "14",
@@ -6576,6 +6576,19 @@
 "provinceId": "30",
 "schedule": "L-S: 06:30-22:00; D: 07:00-22:00",
 "sign": "PETROLORCA - E.S. LA CAMPANA"
+},
+"10692": {
+"address": "C/CELSO EMILIO FERREIRO,",
+"ccaaId": "12",
+"lat": 42.722111,
+"locality": "PARADELA",
+"lon": -7.610583,
+"municipality": "Paradela",
+"postalCode": "27611",
+"province": "LUGO",
+"provinceId": "27",
+"schedule": "L-V: 09:30-13:30 y 16:00-20:00",
+"sign": "LEIRA S.C.G."
 },
 "10693": {
 "address": "CALLE TRES RIERES, S/N. NAVE 9, 9",
@@ -7330,6 +7343,19 @@
 "provinceId": "39",
 "schedule": "L-D: 06:00-22:00",
 "sign": "REPSOL"
+},
+"10770": {
+"address": "CARRETERA CARRETERA CURRELOS-ESCAIRON KM. 12",
+"ccaaId": "12",
+"lat": 42.675083,
+"locality": "VILAESTEVA",
+"lon": -7.653333,
+"municipality": "Saviñao (O)",
+"postalCode": "27547",
+"province": "LUGO",
+"provinceId": "27",
+"schedule": "L-V: 10:00-14:00 y 15:30-19:30",
+"sign": "LERIA S.C.G."
 },
 "10771": {
 "address": "AVENIDA AVDA DE ANDALUCIA KM 7,1, S/N",
@@ -13817,6 +13843,19 @@
 "provinceId": "31",
 "schedule": "L-D: 24H",
 "sign": "AN ENERGETICOS - LARRAGA SAN ISIDRO"
+},
+"11411": {
+"address": "CALLE GUADALAJARA, 3",
+"ccaaId": "10",
+"lat": 38.053167,
+"locality": "ROJALES",
+"lon": -0.72325,
+"municipality": "Rojales",
+"postalCode": "03170",
+"province": "ALICANTE",
+"provinceId": "03",
+"schedule": "L-V: 07:00-19:00; S: 08:00-13:00",
+"sign": "CEPSA"
 },
 "11412": {
 "address": "CALLE JOSEFA DE LA MAZA, 2",
@@ -22982,6 +23021,19 @@
 "provinceId": "04",
 "schedule": "L-D: 24H",
 "sign": "SHELL"
+},
+"12263": {
+"address": "POLIGONO MESETA DE SALINAS, 4",
+"ccaaId": "15",
+"lat": 42.748556,
+"locality": "SALINAS DE PAMPLONA",
+"lon": -1.641444,
+"municipality": "Galar",
+"postalCode": "31191",
+"province": "NAVARRA",
+"provinceId": "31",
+"schedule": "L-D: 24H",
+"sign": "BIDEKO ATERPE"
 },
 "12264": {
 "address": "CARRETERA MA-2200 KM. 54,40",
@@ -39285,19 +39337,6 @@
 "schedule": "L-D: 24H",
 "sign": "E.S. PLUSOIL"
 },
-"13649": {
-"address": "CARRETERA VALDEPEÑAS KM. 12",
-"ccaaId": "07",
-"lat": 38.965667,
-"locality": "MIGUELTURRA",
-"lon": -3.896333,
-"municipality": "Miguelturra",
-"postalCode": "13170",
-"province": "CIUDAD REAL",
-"provinceId": "13",
-"schedule": "L-D: 24H",
-"sign": "GASOLINERAS HT"
-},
 "1365": {
 "address": "AVENIDA ZARAGOZA, 100",
 "ccaaId": "02",
@@ -52714,19 +52753,6 @@
 "schedule": "L-D: 24H",
 "sign": "ESTACION DE SERVICIO PIADELA FASE III"
 },
-"1495": {
-"address": "AVENIDA ALCALDE CABALLERO-JUAN DE LA CIERVA, 60",
-"ccaaId": "02",
-"lat": 41.672528,
-"locality": "ZARAGOZA",
-"lon": -0.862111,
-"municipality": "Zaragoza",
-"postalCode": "50014",
-"province": "ZARAGOZA",
-"provinceId": "50",
-"schedule": "L-V: 06:00-21:00; S: 09:00-14:00",
-"sign": "MOEVE"
-},
 "14951": {
 "address": "AVENIDA 11 DE SETEMBRE, 1",
 "ccaaId": "09",
@@ -59213,19 +59239,6 @@
 "provinceId": "49",
 "schedule": "L-D: 06:00-01:00",
 "sign": "REPSOL MONFARRACINOS"
-},
-"15516": {
-"address": "CARRETERA TORRALBA, S/N KM. 0",
-"ccaaId": "02",
-"lat": 41.950778,
-"locality": "VALFONDA DE SANTA ANA",
-"lon": -0.47075,
-"municipality": "Torres de Barbués",
-"postalCode": "22255",
-"province": "HUESCA",
-"provinceId": "22",
-"schedule": "L-S: 08:00-13:00 y 15:00-18:00",
-"sign": "VSA SOCIEDAD COOPERATIVA LIMITADA"
 },
 "15517": {
 "address": "AVENIDA FINISTERRE, 265",
@@ -71005,6 +71018,19 @@
 "schedule": "L-D: 24H",
 "sign": "FAST FUEL ALBACETE"
 },
+"16436": {
+"address": "CARRETERA MADRID-CARTAGENA KM. 373",
+"ccaaId": "14",
+"lat": 38.083778,
+"locality": "MOLINA DE SEGURA",
+"lon": -1.232417,
+"municipality": "Molina de Segura",
+"postalCode": "30500",
+"province": "MURCIA",
+"provinceId": "30",
+"schedule": "L-D: 24H",
+"sign": "MOLGAS"
+},
 "16438": {
 "address": "PARTIDA EL PLANET, 161, 161",
 "ccaaId": "10",
@@ -82133,6 +82159,32 @@
 "schedule": "L-D: 24H",
 "sign": "REPSOL"
 },
+"2537": {
+"address": "CARRETERA NACIONAL II KM. 532",
+"ccaaId": "09",
+"lat": 41.617056,
+"locality": "MONTMANEU",
+"lon": 1.399639,
+"municipality": "Montmaneu",
+"postalCode": "08717",
+"province": "BARCELONA",
+"provinceId": "08",
+"schedule": "L-D: 24H",
+"sign": "LA PANADELLA"
+},
+"2538": {
+"address": "CARRETERA NACIONAL II KM. 532",
+"ccaaId": "09",
+"lat": 41.61775,
+"locality": "MONTMANEU",
+"lon": 1.399361,
+"municipality": "Montmaneu",
+"postalCode": "08717",
+"province": "BARCELONA",
+"provinceId": "08",
+"schedule": "L-D: 24H",
+"sign": "LA PANADELLA"
+},
 "254": {
 "address": "POLIGONO POL. IND. LALIN 2000, S/N",
 "ccaaId": "12",
@@ -89842,6 +89894,19 @@
 "schedule": "L-D: 24H",
 "sign": "BP SAN FERNANDO - LA PRESA"
 },
+"3222": {
+"address": "CALLE REAL, 1",
+"ccaaId": "13",
+"lat": 40.203083,
+"locality": "TORREJON DE LA CALZADA",
+"lon": -3.798556,
+"municipality": "Torrejón de la Calzada",
+"postalCode": "28991",
+"province": "MADRID",
+"provinceId": "28",
+"schedule": "L-D: 24H",
+"sign": "BALLENOIL"
+},
 "3224": {
 "address": "AVENIDA DE LA GENERALITAT, 22",
 "ccaaId": "09",
@@ -94028,6 +94093,19 @@
 "schedule": "L-D: 06:00-22:00",
 "sign": "REPSOL"
 },
+"3626": {
+"address": "PLAZA CAPUCHINOS, S.N.",
+"ccaaId": "10",
+"lat": 38.091278,
+"locality": "ORIHUELA",
+"lon": -0.953194,
+"municipality": "Orihuela",
+"postalCode": "03300",
+"province": "ALICANTE",
+"provinceId": "03",
+"schedule": "L-D: 06:00-23:00",
+"sign": "NO ROTULO"
+},
 "3627": {
 "address": "CARRETERA N-340 KM. 987",
 "ccaaId": "10",
@@ -94456,6 +94534,19 @@
 "provinceId": "03",
 "schedule": "L-V: 06:00-23:00; S-D: 07:00-23:00",
 "sign": "CAMPELLO - GOTETA II"
+},
+"3667": {
+"address": "CARRETERA N-340 KM. 963,7",
+"ccaaId": "10",
+"lat": 39.897667,
+"locality": "ALQUERIAS DEL NIÑO PERDIDO",
+"lon": -0.121306,
+"municipality": "Alquerías del Niño Perdido",
+"postalCode": "12539",
+"province": "CASTELLÓN / CASTELLÓ",
+"provinceId": "12",
+"schedule": "L-V: 06:00-20:00",
+"sign": "CEPSA"
 },
 "3668": {
 "address": "CARRETERA NACIONAL 340 KM. 707,1",
@@ -95977,6 +96068,19 @@
 "provinceId": "46",
 "schedule": "L-D: 06:00-22:00",
 "sign": "REPSOL"
+},
+"3808": {
+"address": "CARRETERA CATADAU-BENIFAIO KM. 5,8",
+"ccaaId": "10",
+"lat": 39.289361,
+"locality": "ALFARP",
+"lon": -0.514444,
+"municipality": "Alfarp",
+"postalCode": "46197",
+"province": "VALENCIA / VALÈNCIA",
+"provinceId": "46",
+"schedule": "L-D: 24H",
+"sign": "BAR / E.S. ALTAMAR J.A."
 },
 "3809": {
 "address": "CALLE FERNANDO FURIO R, 4",
@@ -98915,6 +99019,19 @@
 "provinceId": "46",
 "schedule": "L-D: 06:00-22:00",
 "sign": "REPSOL VARIANTE GANDIA"
+},
+"4086": {
+"address": "CARRETERA V-23 KM. 0,5",
+"ccaaId": "10",
+"lat": 39.632944,
+"locality": "SAGUNTO",
+"lon": -0.29675,
+"municipality": "Sagunto/Sagunt",
+"postalCode": "46500",
+"province": "VALENCIA / VALÈNCIA",
+"provinceId": "46",
+"schedule": "L-D: 06:00-22:00",
+"sign": "REPSOL"
 },
 "4088": {
 "address": "CL ARCHIDUQUE CARLOS, 70",
@@ -102659,19 +102776,6 @@
 "provinceId": "45",
 "schedule": "L-D: 24H",
 "sign": "BP ALCAUDETE DE LA JARA"
-},
-"4413": {
-"address": "POLIGONO CAMPOLLANO AVENIDA -0-, 69",
-"ccaaId": "07",
-"lat": 39.021972,
-"locality": "ALBACETE",
-"lon": -1.879639,
-"municipality": "Albacete",
-"postalCode": "02007",
-"province": "ALBACETE",
-"provinceId": "02",
-"schedule": "L-V: 07:00-21:00; S-D: 09:00-14:00",
-"sign": "CSM COMBUSTIBLES"
 },
 "4414": {
 "address": "CARRETERA A CERVERA DE LOS MONTES KM. 1",
@@ -135693,6 +135797,19 @@
 "schedule": "L-D: 06:00-22:00",
 "sign": "REPSOL"
 },
+"7503": {
+"address": "AVENIDA JUAN CARLOS 1, 19",
+"ccaaId": "11",
+"lat": 39.170833,
+"locality": "HERRERA DEL DUQUE",
+"lon": -5.047028,
+"municipality": "Herrera del Duque",
+"postalCode": "06670",
+"province": "BADAJOZ",
+"provinceId": "06",
+"schedule": "L: 07:00-22:00",
+"sign": "IBERDOEX"
+},
 "7504": {
 "address": "CR C-434, 36,5",
 "ccaaId": "11",
@@ -146704,19 +146821,6 @@
 "schedule": "L-D: 24H",
 "sign": "COOP. LA FE"
 },
-"8816": {
-"address": "PASEO ERMITA, 5",
-"ccaaId": "07",
-"lat": 40.190611,
-"locality": "CASARRUBIOS DEL MONTE",
-"lon": -4.042028,
-"municipality": "Casarrubios del Monte",
-"postalCode": "45950",
-"province": "TOLEDO",
-"provinceId": "45",
-"schedule": "L-D: 24H",
-"sign": "PETROCASARRUBIOS"
-},
 "8818": {
 "address": "CARRETERA MALPICA KM.",
 "ccaaId": "07",
@@ -148290,19 +148394,6 @@
 "schedule": "L-D: 24H",
 "sign": "ALCAMANCHA"
 },
-"8952": {
-"address": "AVDA. DE ROCIANA NUM. 18",
-"ccaaId": "01",
-"lat": 37.321417,
-"locality": "BONARES",
-"lon": -6.675306,
-"municipality": "Bonares",
-"postalCode": "21830",
-"province": "HUELVA",
-"provinceId": "21",
-"schedule": "L-V: 08:30-14:00 y 16:00-17:30; S: 08:30-13:30",
-"sign": "NINGUNO"
-},
 "8953": {
 "address": "CARRETERA N-420 KM. 295",
 "ccaaId": "07",
@@ -149849,19 +149940,6 @@
 "provinceId": "33",
 "schedule": "L-D: 24H",
 "sign": "REPSOL"
-},
-"9091": {
-"address": "CARRETERA CARRETERA H 611 KM 4,7 KM. SN",
-"ccaaId": "01",
-"lat": 37.355222,
-"locality": "BOLLULLOS PAR DEL CONDADO",
-"lon": -6.540861,
-"municipality": "Bollullos Par del Condado",
-"postalCode": "21710",
-"province": "HUELVA",
-"provinceId": "21",
-"schedule": "L-D: 24H",
-"sign": "SHELL"
 },
 "9095": {
 "address": "CARRETERA DE PINSORO KM. 1",
@@ -153256,6 +153334,19 @@
 "schedule": "L-D: 07:00-23:00",
 "sign": "REPSOL"
 },
+"9433": {
+"address": "CARRETERA AV-4141 KM. 0,9",
+"ccaaId": "10",
+"lat": 38.119528,
+"locality": "ORIHUELA",
+"lon": -0.954556,
+"municipality": "Orihuela",
+"postalCode": "03300",
+"province": "ALICANTE",
+"provinceId": "03",
+"schedule": "L-D: 24H",
+"sign": "CEPSA"
+},
 "9434": {
 "address": "CALLE EXTRAMUROS, S/N",
 "ccaaId": "08",
@@ -153268,6 +153359,19 @@
 "provinceId": "05",
 "schedule": "L-D: 07:30-21:30",
 "sign": "REPSOL"
+},
+"9435": {
+"address": "CALLE CAPUCHINOS, S/N",
+"ccaaId": "10",
+"lat": 38.090444,
+"locality": "ORIHUELA",
+"lon": -0.952417,
+"municipality": "Orihuela",
+"postalCode": "03300",
+"province": "ALICANTE",
+"provinceId": "03",
+"schedule": "L-V: 07:00-19:00; S: 08:00-13:00",
+"sign": "CEPSA"
 },
 "9436": {
 "address": "CARRETERA NACIONAL 320 KM. 271,650",
@@ -153593,6 +153697,19 @@
 "provinceId": "45",
 "schedule": "L-D: 06:00-22:00",
 "sign": "BP LA GUARDIA"
+},
+"9464": {
+"address": "CARRETERA N 637 KM. 4,4",
+"ccaaId": "16",
+"lat": 43.293278,
+"locality": "ZAMUDIO",
+"lon": -2.896722,
+"municipality": "Zamudio",
+"postalCode": "48170",
+"province": "BIZKAIA",
+"provinceId": "48",
+"schedule": "L-D: 06:00-22:00",
+"sign": "GASOLINERA ZAMUDIO"
 },
 "9466": {
 "address": "CARRETERA NACIONAL 634 KM. 224",
@@ -154243,6 +154360,19 @@
 "provinceId": "31",
 "schedule": "L-D: 24H",
 "sign": "AN ENERGETICOS - LERIN"
+},
+"9526": {
+"address": "CARRETERA SAN CLEMENTE km 8,975",
+"ccaaId": "07",
+"lat": 39.334588,
+"locality": "CASAS DE LOS PINOS",
+"lon": -2.370979,
+"municipality": "Casas de los Pinos",
+"postalCode": "16612",
+"province": "CUENCA",
+"provinceId": "16",
+"schedule": "L-D: 24H",
+"sign": "S.COOP. DELCAMPO LA CANDELARIA"
 },
 "9527": {
 "address": "CARRETERA LITOS-STA.CRISTINA KM. 23",
