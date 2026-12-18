@@ -36,6 +36,12 @@ class OfficialApiTest {
         api(code = 503, body = "").current(RegionSelection.AllSpain)
     }
 
+    @Test(expected = OfficialApiException::class)
+    fun `empty station list is an error`() {
+        api(body = """{"Fecha":"18/12/2026 16:33:00","ListaEESSPrecio":[],"ResultadoConsulta":"OK"}""")
+            .current(RegionSelection.Communities(setOf("12")))
+    }
+
     @Test fun `history of one province and product`() {
         val prices = api(body = Fixtures.text("official-history-product.json"))
             .historyPrices(LocalDate.of(2026, 9, 20), "36", Fuel.GOA)

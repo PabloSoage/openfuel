@@ -17,8 +17,8 @@ android {
         applicationId = "com.varuna.openfuel"
         minSdk = 26
         targetSdk = 36
-        versionCode = 3
-        versionName = "0.2.1"
+        versionCode = 4
+        versionName = "0.2.2"
         // Two languages from the start. Adding one later means auditing every
         // string, and it never gets done.
         androidResources.localeFilters += setOf("en", "es")

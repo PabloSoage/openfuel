@@ -21,6 +21,7 @@ class OfficialApi(
             is RegionSelection.Provinces -> selection.ids.sorted().map { Endpoints.currentProvince(it) }
         }
         val parts = urls.map { OfficialApiParser.parse(fetch(it), catalog) }
+        if (parts.any { it.stations.isEmpty() }) throw OfficialApiException("Empty station list")
         return OfficialSnapshot(
             publishedAt = parts.mapNotNull { it.publishedAt }.maxOrNull(),
             stations = parts.flatMap { it.stations }.distinctBy { it.id },

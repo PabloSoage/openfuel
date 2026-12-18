@@ -351,6 +351,7 @@ async function loadPrices() {
     const parts = await Promise.all(core.selectionUrls(sel).map((u) => json(u, { headers: { Accept: 'application/json' } })));
     if (token !== state.loadToken) return;
     const parsed = parts.map((p) => core.parseStations(p, state.catalog));
+    if (parsed.some((p) => !p.stations.length)) throw new Error('Empty station list');
     const seen = new Map();
     parsed.flatMap((p) => p.stations).forEach((s) => seen.set(s.id, s));
     state.stations = [...seen.values()];
