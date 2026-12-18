@@ -20292,6 +20292,19 @@
 "schedule": "L-D: 06:00-22:00",
 "sign": "REPSOL"
 },
+"12240": {
+"address": "CARRETERA ALMERIA KM. 1",
+"ccaaId": "01",
+"lat": 36.737611,
+"locality": "MOTRIL",
+"lon": -3.513139,
+"municipality": "Motril",
+"postalCode": "18600",
+"province": "GRANADA",
+"provinceId": "18",
+"schedule": "L-D: 07:00-23:00",
+"sign": "SHELL"
+},
 "12241": {
 "address": "POLIGONO INDUSTRIAL RIBAGORDA UA8-H1, S/N",
 "ccaaId": "02",
@@ -23515,19 +23528,6 @@
 "provinceId": "18",
 "schedule": "L-D: 24H",
 "sign": "IDS"
-},
-"12545": {
-"address": "CALLE ONZE DE SETEMBRE, 34",
-"ccaaId": "09",
-"lat": 42.010278,
-"locality": "MASIES DE VOLTREGA (LES)",
-"lon": 2.241556,
-"municipality": "Masies de Voltregà (Les)",
-"postalCode": "08509",
-"province": "BARCELONA",
-"provinceId": "08",
-"schedule": "L-D: 24H",
-"sign": "PETROVOLTREGÀ"
 },
 "12546": {
 "address": "CARRETERA 7211 KM. 0,200",
@@ -55977,19 +55977,6 @@
 "schedule": "L-D: 24H",
 "sign": "BALLENOIL"
 },
-"1563": {
-"address": "CARRETERA VIC-OLOT KM. 15,70",
-"ccaaId": "09",
-"lat": 42.032056,
-"locality": "SANTA MARIA DE CORCO",
-"lon": 2.362917,
-"municipality": "Santa Maria de Corcó",
-"postalCode": "08511",
-"province": "BARCELONA",
-"provinceId": "08",
-"schedule": "L-D: 24H",
-"sign": "PETROVOLTREGÀ - ÀREA DEL COLLSACABRA"
-},
 "15630": {
 "address": "CALLE BULEVAR TEULADA, 86",
 "ccaaId": "10",
@@ -69250,19 +69237,6 @@
 "schedule": "L-D: 07:00-21:00",
 "sign": "PETRONOR"
 },
-"1814": {
-"address": "AVINGUDA DEL CASTELL, 4",
-"ccaaId": "09",
-"lat": 42.061472,
-"locality": "SANT VICENÇ DE TORELLO",
-"lon": 2.273222,
-"municipality": "Sant Vicenç de Torelló",
-"postalCode": "08571",
-"province": "BARCELONA",
-"provinceId": "08",
-"schedule": "L-D: 24H",
-"sign": "PETROVOLTREGÀ"
-},
 "1815": {
 "address": "CR C-17, 26,65",
 "ccaaId": "09",
@@ -81949,19 +81923,6 @@
 "province": "GIRONA",
 "provinceId": "17",
 "schedule": "L-V: 07:00-19:00; S-D: 08:00-16:00",
-"sign": "CEPSA"
-},
-"2954": {
-"address": "CARRETERA C-35 KM. 66,667",
-"ccaaId": "09",
-"lat": 41.732806,
-"locality": "SANT FELIU DE BUIXALLEU",
-"lon": 2.600389,
-"municipality": "Sant Feliu de Buixalleu",
-"postalCode": "17451",
-"province": "GIRONA",
-"provinceId": "17",
-"schedule": "L-V: 06:00-22:00",
 "sign": "CEPSA"
 },
 "2955": {
@@ -101672,6 +101633,19 @@
 "schedule": "L-D: 07:00-23:00",
 "sign": "REPSOL"
 },
+"4759": {
+"address": "CARRETERA MADRID - CADIZ KM. 12,5",
+"ccaaId": "13",
+"lat": 40.316083,
+"locality": "GETAFE",
+"lon": -3.691694,
+"municipality": "Getafe",
+"postalCode": "28903",
+"province": "MADRID",
+"provinceId": "28",
+"schedule": "L-D: 24H",
+"sign": "MOEVE"
+},
 "4760": {
 "address": "CARRETERA MADRID - CADIZ KM. 12,5",
 "ccaaId": "13",
@@ -108002,19 +107976,6 @@
 "provinceId": "27",
 "schedule": "L: 08:00-22:30",
 "sign": "REPSOL"
-},
-"5372": {
-"address": "CR C-400 66 (C-400 km 66,07)",
-"ccaaId": "07",
-"lat": 39.464583,
-"locality": "MADRIDEJOS",
-"lon": -3.556444,
-"municipality": "Madridejos",
-"postalCode": "45710",
-"province": "TOLEDO",
-"provinceId": "45",
-"schedule": "L-S: 07:00-21:00",
-"sign": "SIN ABANDERAMIENTO"
 },
 "5373": {
 "address": "AV EXTREMADURA  1",
@@ -119885,19 +119846,6 @@
 "schedule": "L-D: 06:00-22:00",
 "sign": "MIRASIERRA"
 },
-"6494": {
-"address": "CARRETERA SE-135 KM. 0,35",
-"ccaaId": "01",
-"lat": 37.594389,
-"locality": "CAÑADA ROSAL",
-"lon": -5.201,
-"municipality": "Cañada Rosal",
-"postalCode": "41439",
-"province": "SEVILLA",
-"provinceId": "41",
-"schedule": "L-S: 07:00-21:00",
-"sign": "GASOLINERA CAÑADA ROSAL S.L."
-},
 "6496": {
 "address": "AUTOVIA A-92 KM. 377",
 "ccaaId": "01",
@@ -123680,6 +123628,19 @@
 "provinceId": "18",
 "schedule": "L: 07:00-23:00",
 "sign": "BP LA RIOLA"
+},
+"6845": {
+"address": "AVENIDA DE GRANADA, 50",
+"ccaaId": "01",
+"lat": 37.809028,
+"locality": "HUESCAR",
+"lon": -2.541972,
+"municipality": "Huéscar",
+"postalCode": "18830",
+"province": "GRANADA",
+"provinceId": "18",
+"schedule": "L-D: 07:00-22:00",
+"sign": "BP OIL ESPAÑA"
 },
 "6846": {
 "address": "CL CAMINO ALBOLOTE, S.N.",
@@ -128593,19 +128554,6 @@
 "province": "SEVILLA",
 "provinceId": "41",
 "schedule": "L-D: 24H",
-"sign": "CEPSA"
-},
-"7298": {
-"address": "CARRETERA AUTONOMICA 364 KM. 41",
-"ccaaId": "01",
-"lat": 37.285056,
-"locality": "MARCHENA",
-"lon": -5.441778,
-"municipality": "Marchena",
-"postalCode": "41620",
-"province": "SEVILLA",
-"provinceId": "41",
-"schedule": "L-V: 07:00-15:00",
 "sign": "CEPSA"
 },
 "7299": {
@@ -141529,6 +141477,19 @@
 "provinceId": "33",
 "schedule": "L-S: 08:00-13:30 y 14:30-20:00",
 "sign": "REPSOL"
+},
+"8816": {
+"address": "PASEO ERMITA, 5",
+"ccaaId": "07",
+"lat": 40.190611,
+"locality": "CASARRUBIOS DEL MONTE",
+"lon": -4.042028,
+"municipality": "Casarrubios del Monte",
+"postalCode": "45950",
+"province": "TOLEDO",
+"provinceId": "45",
+"schedule": "L-D: 24H",
+"sign": "PETROCASARRUBIOS"
 },
 "882": {
 "address": "CARRETERA VIELLA KM. 0,250",
