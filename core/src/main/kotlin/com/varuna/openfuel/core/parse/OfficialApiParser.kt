@@ -3,8 +3,11 @@ package com.varuna.openfuel.core.parse
 import com.varuna.openfuel.core.brand.BrandCatalog
 import com.varuna.openfuel.core.model.Fuel
 import com.varuna.openfuel.core.model.Station
+import com.varuna.openfuel.core.net.Endpoints
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.doubleOrNull
 import kotlinx.serialization.json.jsonObject
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
@@ -78,6 +81,68 @@ object OfficialApiParser {
 
     fun parseFecha(raw: String?): LocalDateTime? =
         raw?.trim()?.takeIf { it.isNotEmpty() }?.let { runCatching { LocalDateTime.parse(it, FECHA) }.getOrNull() }
+
+    /**
+     * Reads the `archive` branch fallback (`stations.json` + `latest.json`).
+     * [allowedProvinces] is empty for AllSpain.
+     */
+    fun parseArchive(
+        stationsBody: String,
+        latestBody: String,
+        allowedProvinces: Set<String>,
+        catalog: BrandCatalog = BrandCatalog.default,
+    ): OfficialSnapshot {
+        val latest = try {
+            Json.parseToJsonElement(latestBody.withoutBom()).jsonObject
+        } catch (e: Exception) {
+            throw OfficialApiException("Archive latest.json is not a JSON object", e)
+        }
+        val stationsRoot = try {
+            Json.parseToJsonElement(stationsBody.withoutBom()).jsonObject
+        } catch (e: Exception) {
+            throw OfficialApiException("Archive stations.json is not a JSON object", e)
+        }
+        val pricesByStation = mutableMapOf<String, MutableMap<Fuel, Double>>()
+        val fuelsObj = latest.obj("fuels") ?: throw OfficialApiException("Archive fuels missing")
+        for ((fuelName, rawMap) in fuelsObj) {
+            val fuel = Fuel.fromName(fuelName) ?: continue
+            val map = rawMap as? JsonObject ?: continue
+            for ((sid, rawPrice) in map) {
+                val price = (rawPrice as? JsonPrimitive)?.doubleOrNull ?: continue
+                if (price > 0) pricesByStation.getOrPut(sid) { mutableMapOf() }[fuel] = price
+            }
+        }
+        val stations = buildList {
+            for ((id, elem) in stationsRoot) {
+                val o = elem as? JsonObject ?: continue
+                val provinceId = Endpoints.pad(o.string("provinceId").orEmpty())
+                if (allowedProvinces.isNotEmpty() && provinceId !in allowedProvinces) continue
+                val (lat, lon) = coordinates(o.double("lat"), o.double("lon")) ?: continue
+                val sign = o.string("sign")?.trim().orEmpty()
+                add(
+                    Station(
+                        id = id,
+                        sign = sign,
+                        brand = catalog.classify(sign),
+                        address = o.string("address")?.trim().orEmpty(),
+                        locality = o.string("locality")?.trim().orEmpty(),
+                        municipality = o.string("municipality")?.trim().orEmpty(),
+                        province = o.string("province")?.trim().orEmpty(),
+                        provinceId = provinceId,
+                        ccaaId = Endpoints.pad(o.string("ccaaId").orEmpty()),
+                        postalCode = o.string("postalCode")?.trim().orEmpty(),
+                        lat = lat,
+                        lon = lon,
+                        schedule = o.string("schedule")?.trim().orEmpty(),
+                        roadSide = "",
+                        prices = pricesByStation[id].orEmpty(),
+                    ),
+                )
+            }
+        }
+        if (stations.isEmpty()) throw OfficialApiException("Empty archive snapshot")
+        return OfficialSnapshot(parseFecha(latest.string("published")), stations, skipped = 0)
+    }
 
     private fun envelope(body: String): JsonObject {
         val root = try {

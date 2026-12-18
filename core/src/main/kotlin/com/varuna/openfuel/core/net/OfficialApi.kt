@@ -20,13 +20,27 @@ class OfficialApi(
             is RegionSelection.Communities -> selection.ids.sorted().map { Endpoints.currentCommunity(it) }
             is RegionSelection.Provinces -> selection.ids.sorted().map { Endpoints.currentProvince(it) }
         }
-        val parts = urls.map { OfficialApiParser.parse(fetch(it), catalog) }
-        if (parts.any { it.stations.isEmpty() }) throw OfficialApiException("Empty station list")
-        return OfficialSnapshot(
-            publishedAt = parts.mapNotNull { it.publishedAt }.maxOrNull(),
-            stations = parts.flatMap { it.stations }.distinctBy { it.id },
-            skipped = parts.sumOf { it.skipped },
-        )
+        return try {
+            val parts = urls.map { OfficialApiParser.parse(fetch(it), catalog) }
+            if (parts.any { it.stations.isEmpty() }) throw OfficialApiException("Empty station list")
+            OfficialSnapshot(
+                publishedAt = parts.mapNotNull { it.publishedAt }.maxOrNull(),
+                stations = parts.flatMap { it.stations }.distinctBy { it.id },
+                skipped = parts.sumOf { it.skipped },
+            )
+        } catch (officialError: OfficialApiException) {
+            try {
+                val allowed = if (selection == RegionSelection.AllSpain) emptySet() else selection.provinceIds()
+                OfficialApiParser.parseArchive(
+                    fetch(Endpoints.ARCHIVE_STATIONS),
+                    fetch(Endpoints.ARCHIVE_LATEST),
+                    allowed,
+                    catalog,
+                )
+            } catch (_: Exception) {
+                throw officialError
+            }
+        }
     }
 
     /** IDEESS → price of [fuel] on [day] in one province (~85 KB per call). */

@@ -327,7 +327,7 @@ def archive(out, day, current, data=None):
 
 
 def write_snapshot(out, day, published, fuels, stations, current):
-    if not stations:
+    if not stations or not fuels:
         print(f"{day}: empty response, nothing written", file=sys.stderr)
         return 2
 
@@ -347,6 +347,10 @@ def write_snapshot(out, day, published, fuels, stations, current):
         stations_changed = write_if_changed(
             os.path.join(out, "stations.json"),
             json.dumps(stations, ensure_ascii=False, sort_keys=True, indent=0) + "\n",
+        )
+        write_if_changed(
+            os.path.join(out, "latest.json"),
+            payload.decode("utf-8") + "\n",
         )
     write_if_changed(os.path.join(out, "README.md"), README)
 

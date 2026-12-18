@@ -42,6 +42,29 @@ class OfficialApiTest {
             .current(RegionSelection.Communities(setOf("12")))
     }
 
+    @Test fun `falls back to archive when official returns empty list`() {
+        val stationsJson = """{
+            "773":{"address":"AV. PORTUGAL","ccaaId":"12","lat":42.03,"locality":"TUI","lon":-8.65,"municipality":"Tui","postalCode":"36700","province":"PONTEVEDRA","provinceId":"36","schedule":"L-D: 24H","sign":"REPSOL"},
+            "999":{"address":"CALLE ALCALA","ccaaId":"13","lat":40.42,"locality":"MADRID","lon":-3.70,"municipality":"Madrid","postalCode":"28001","province":"MADRID","provinceId":"28","schedule":"L-D: 24H","sign":"CEPSA"}
+        }"""
+        val latestJson = """{"date":"2026-12-18","fuels":{"GOA":{"773":1.549,"999":1.599}},"published":"18/12/2026 14:00:00"}"""
+        val routingApi = OfficialApi(
+            HttpClient { url, _ ->
+                val body = when {
+                    url == Endpoints.ARCHIVE_STATIONS -> stationsJson
+                    url == Endpoints.ARCHIVE_LATEST -> latestJson
+                    else -> """{"Fecha":"18/12/2026 17:45:00","ListaEESSPrecio":[],"ResultadoConsulta":"OK"}"""
+                }
+                HttpResponse(200, body.toByteArray(), "application/json")
+            },
+        )
+        val snapshot = routingApi.current(RegionSelection.Provinces(setOf("36")))
+        assertEquals(1, snapshot.stations.size)
+        assertEquals("773", snapshot.stations.single().id)
+        assertEquals(1.549, snapshot.stations.single().prices.getValue(Fuel.GOA), 0.0)
+        assertEquals(java.time.LocalDateTime.of(2026, 12, 18, 14, 0, 0), snapshot.publishedAt)
+    }
+
     @Test fun `history of one province and product`() {
         val prices = api(body = Fixtures.text("official-history-product.json"))
             .historyPrices(LocalDate.of(2026, 9, 20), "36", Fuel.GOA)

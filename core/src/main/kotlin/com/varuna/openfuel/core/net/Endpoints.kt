@@ -7,6 +7,10 @@ import java.time.format.DateTimeFormatter
 object Endpoints {
     const val OFFICIAL_BASE = "https://energia.serviciosmin.gob.es/ServiciosRestCarburantes/PreciosCarburantes"
     const val GEOPORTAL_BASE = "https://geoportalgasolineras.es/geoportal/rest"
+    const val ARCHIVE_STATIONS =
+        "https://raw.githubusercontent.com/PabloSoage/openfuel/archive/stations.json"
+    const val ARCHIVE_LATEST =
+        "https://raw.githubusercontent.com/PabloSoage/openfuel/archive/latest.json"
     const val TAX_SCHEDULE =
         "https://raw.githubusercontent.com/PabloSoage/openfuel/main/core/src/main/resources/tax-schedule.json"
     const val MAP_STYLE = "https://tiles.openfreemap.org/styles/liberty"

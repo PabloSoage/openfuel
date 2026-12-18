@@ -348,15 +348,30 @@ async function loadPrices() {
   status(T.loading);
   $('btn-refresh').disabled = true;
   try {
-    const parts = await Promise.all(core.selectionUrls(sel).map((u) => json(u, { headers: { Accept: 'application/json' } })));
-    if (token !== state.loadToken) return;
-    const parsed = parts.map((p) => core.parseStations(p, state.catalog));
-    if (parsed.some((p) => !p.stations.length)) throw new Error('Empty station list');
-    const seen = new Map();
-    parsed.flatMap((p) => p.stations).forEach((s) => seen.set(s.id, s));
-    state.stations = [...seen.values()];
-    state.byId = seen;
-    state.publishedAt = parsed.map((p) => p.publishedAt).sort().pop() || '';
+    let parsedStations;
+    let publishedAt;
+    try {
+      const parts = await Promise.all(core.selectionUrls(sel).map((u) => json(u, { headers: { Accept: 'application/json' } })));
+      if (token !== state.loadToken) return;
+      const parsed = parts.map((p) => core.parseStations(p, state.catalog));
+      if (parsed.some((p) => !p.stations.length)) throw new Error('Empty station list');
+      const seen = new Map();
+      parsed.flatMap((p) => p.stations).forEach((s) => seen.set(s.id, s));
+      parsedStations = seen;
+      publishedAt = parsed.map((p) => p.publishedAt).sort().pop() || '';
+    } catch (officialErr) {
+      if (token !== state.loadToken) return;
+      console.warn('Official API failed, trying archive fallback:', officialErr);
+      const [st, lt] = await Promise.all([json(core.ARCHIVE_STATIONS), json(core.ARCHIVE_LATEST)]);
+      if (token !== state.loadToken) return;
+      const arch = core.parseArchive(st, lt, sel, state.catalog);
+      if (!arch.stations.length) throw officialErr;
+      parsedStations = new Map(arch.stations.map((s) => [s.id, s]));
+      publishedAt = arch.publishedAt;
+    }
+    state.stations = [...parsedStations.values()];
+    state.byId = parsedStations;
+    state.publishedAt = publishedAt;
     refresh();
     frame();
   } catch (e) {

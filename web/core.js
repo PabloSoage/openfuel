@@ -3,6 +3,8 @@
 // same ones the Android app embeds, copied next to this file by the pages workflow.
 
 export const OFFICIAL = 'https://energia.serviciosmin.gob.es/ServiciosRestCarburantes/PreciosCarburantes';
+export const ARCHIVE_STATIONS = 'https://raw.githubusercontent.com/PabloSoage/openfuel/archive/stations.json';
+export const ARCHIVE_LATEST = 'https://raw.githubusercontent.com/PabloSoage/openfuel/archive/latest.json';
 
 // key, API price field, IDProducto (history), excise epígrafe, en, es, pickable
 export const FUELS = [
@@ -137,6 +139,34 @@ export function parseStations(json, catalog) {
     });
   }
   return { publishedAt: json.Fecha || '', stations: out };
+}
+
+export function parseArchive(stationsJson, latestJson, sel, catalog) {
+  const pricesByStation = {};
+  for (const [fuelKey, map] of Object.entries(latestJson.fuels || {})) {
+    for (const [sid, price] of Object.entries(map || {})) {
+      if (typeof price === 'number' && price > 0) {
+        (pricesByStation[sid] ||= {})[fuelKey] = price;
+      }
+    }
+  }
+  const allowed = sel.kind === 'all' ? null : new Set(provinceIds(sel));
+  const out = [];
+  for (const [id, s] of Object.entries(stationsJson || {})) {
+    const provinceId = pad(s.provinceId || '');
+    if (allowed && !allowed.has(provinceId)) continue;
+    const c = coordinates(s.lat, s.lon);
+    if (!c) continue;
+    const sign = (s.sign || '').trim();
+    out.push({
+      id, sign, brand: catalog.classify(sign),
+      address: (s.address || '').trim(), locality: (s.locality || '').trim(), municipality: (s.municipality || '').trim(),
+      postalCode: (s.postalCode || '').trim(), schedule: (s.schedule || '').trim(),
+      provinceId, ccaa: pad(s.ccaaId || ''),
+      lat: c[0], lon: c[1], prices: pricesByStation[id] || {},
+    });
+  }
+  return { publishedAt: latestJson.published || '', stations: out };
 }
 
 export function parseProductPrices(json) {
