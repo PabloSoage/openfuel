@@ -8813,19 +8813,6 @@
 "schedule": "L-D: 24H",
 "sign": "SDAD.COOP.LIMT. DE HORNACHOS"
 },
-"11062": {
-"address": "CARRETERA C-13 KM. 14",
-"ccaaId": "09",
-"lat": 41.715556,
-"locality": "TERMENS",
-"lon": 0.762472,
-"municipality": "Térmens",
-"postalCode": "25670",
-"province": "LLEIDA",
-"provinceId": "25",
-"schedule": "L-D: 24H",
-"sign": "NO"
-},
 "11063": {
 "address": "CARRETERA A-305 KM. 60",
 "ccaaId": "01",
@@ -11854,6 +11841,19 @@
 "provinceId": "38",
 "schedule": "L-D: 07:00-21:00",
 "sign": "REPSOL"
+},
+"11397": {
+"address": "POLIGONO N525, 245",
+"ccaaId": "12",
+"lat": 42.423056,
+"locality": "TAMALLANCOS",
+"lon": -7.888083,
+"municipality": "Vilamarín",
+"postalCode": "32102",
+"province": "OURENSE",
+"provinceId": "32",
+"schedule": "L-D: 07:00-23:00",
+"sign": "GALP"
 },
 "11399": {
 "address": "AVENIDA GUARDIA CIVIL, 114",
@@ -23867,19 +23867,6 @@
 "schedule": "L-D: 24H",
 "sign": "MLC ALUENDA"
 },
-"12580": {
-"address": "CARRETERA VALENCIA-ADEMUZ KM. 23,3",
-"ccaaId": "10",
-"lat": 39.61975,
-"locality": "LLIRIA",
-"lon": -0.585361,
-"municipality": "Llíria",
-"postalCode": "46160",
-"province": "VALENCIA / VALÈNCIA",
-"provinceId": "46",
-"schedule": "L-D: 24H",
-"sign": "MOTORACING 81"
-},
 "12581": {
 "address": "CALLE ALGORFA, 2",
 "ccaaId": "10",
@@ -28520,19 +28507,6 @@
 "provinceId": "46",
 "schedule": "L-D: 24H",
 "sign": "SAN ANTONIO OIL"
-},
-"12979": {
-"address": "CARRER DIAGONAL, 7",
-"ccaaId": "09",
-"lat": 41.697778,
-"locality": "TORNABOUS",
-"lon": 1.054889,
-"municipality": "Tornabous",
-"postalCode": "25331",
-"province": "LLEIDA",
-"provinceId": "25",
-"schedule": "L-D: 24H",
-"sign": "LOW COST 24"
 },
 "12980": {
 "address": "CALLE ROSALIA DE CASTRO, 14",
@@ -71278,19 +71252,6 @@
 "schedule": "L-V: 08:00-20:30",
 "sign": "PETROLIS INDEPENDENTS"
 },
-"2012": {
-"address": "CALLE MARINADA, S/N.POL.IND.CAMP LLONG,",
-"ccaaId": "09",
-"lat": 41.772806,
-"locality": "BALAGUER",
-"lon": 0.816222,
-"municipality": "Balaguer",
-"postalCode": "25600",
-"province": "LLEIDA",
-"provinceId": "25",
-"schedule": "L-D: 24H",
-"sign": "LOW COST 24"
-},
 "2014": {
 "address": "PG IND. LA CANALETA S/N (BARCELONA-MADRID km 507)",
 "ccaaId": "09",
@@ -81312,19 +81273,6 @@
 "province": "GIRONA",
 "provinceId": "17",
 "schedule": "L-S: 07:00-21:00; D: 08:00-15:00",
-"sign": "CEPSA"
-},
-"2894": {
-"address": "CARRETERA GE-533 KM. 0,3",
-"ccaaId": "09",
-"lat": 41.968028,
-"locality": "GIRONA",
-"lon": 2.811306,
-"municipality": "Girona",
-"postalCode": "17005",
-"province": "GIRONA",
-"provinceId": "17",
-"schedule": "L-V: 07:00-21:00; S-D: 07:30-15:00",
 "sign": "CEPSA"
 },
 "2895": {
