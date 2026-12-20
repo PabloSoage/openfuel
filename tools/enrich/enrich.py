@@ -99,23 +99,25 @@ def get_stations():
 
     def fetch_province(pid):
         body = {"tipoEstacion": "EESS", "idProvincia": f"{pid:02d}"}
-        for attempt, wait in enumerate((5, 15, None), start=1):
+        time.sleep(random.uniform(0.15, 0.35))
+        for attempt, wait in enumerate((5, 15, 30, 60, 120, None), start=1):
             try:
                 data = post_json(url, body, timeout=60)
                 return data.get("estaciones") or []
             except urllib.error.HTTPError as e:
-                if e.code < 500 or wait is None:
+                if (e.code < 500 and e.code != 429) or wait is None:
                     raise
                 error = f"HTTP {e.code}"
             except (OSError, http.client.HTTPException, json.JSONDecodeError) as e:
                 if wait is None:
                     raise
                 error = str(getattr(e, "reason", e))
-            print(f"province {pid:02d}: attempt {attempt} failed ({error}), retrying in {wait} s", file=sys.stderr)
-            time.sleep(wait)
+            delay = round(wait * random.uniform(0.8, 1.3), 1)
+            print(f"province {pid:02d}: attempt {attempt} failed ({error}), retrying in {delay} s", file=sys.stderr)
+            time.sleep(delay)
 
     stations = {}
-    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
         for items in pool.map(fetch_province, range(1, 53)):
             for item in items:
                 e = item.get("estacion") or {}

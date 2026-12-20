@@ -22,6 +22,7 @@ import gzip
 import http.client
 import json
 import os
+import random
 import ssl
 import sys
 import time
@@ -172,25 +173,27 @@ def fetch_geoportal():
                 "User-Agent": USER_AGENT,
             },
         )
-        for attempt, wait in enumerate((3, 10, None), start=1):
+        time.sleep(random.uniform(0.1, 0.25))
+        for attempt, wait in enumerate((5, 15, 30, 60, 120, None), start=1):
             try:
                 with urllib.request.urlopen(req, timeout=60, context=CTX) as resp:
                     data = json.loads(resp.read().decode("utf-8-sig"))
                 return pid, fuel_key, data.get("estaciones") or []
             except urllib.error.HTTPError as e:
-                if e.code < 500 or wait is None:
+                if (e.code < 500 and e.code != 429) or wait is None:
                     raise
                 error = f"HTTP {e.code}"
             except (OSError, http.client.HTTPException, json.JSONDecodeError) as e:
                 if wait is None:
                     raise
                 error = str(getattr(e, "reason", e))
-            print(f"geoportal {pid}/{fuel_key}: attempt {attempt} failed ({error}), retrying in {wait} s", file=sys.stderr)
-            time.sleep(wait)
+            delay = round(wait * random.uniform(0.8, 1.3), 1)
+            print(f"geoportal {pid}/{fuel_key}: attempt {attempt} failed ({error}), retrying in {delay} s", file=sys.stderr)
+            time.sleep(delay)
 
     fuels, stations = {}, {}
     latest_ts = None
-    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
         for pid, fuel_key, items in pool.map(fetch_one, tasks):
             for item in items:
                 e = item.get("estacion") or {}
