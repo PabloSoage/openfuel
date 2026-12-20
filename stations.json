@@ -40442,19 +40442,6 @@
 "schedule": "L-D: 07:30-22:00",
 "sign": "AGLA"
 },
-"14147": {
-"address": "CARRETERA MURCIA KM. 139",
-"ccaaId": "01",
-"lat": 37.595778,
-"locality": "VERTIENTES (LAS)",
-"lon": -2.400611,
-"municipality": "Cúllar",
-"postalCode": "18859",
-"province": "GRANADA",
-"provinceId": "18",
-"schedule": "L-D: 24H",
-"sign": "LOS VILLARES"
-},
 "14148": {
 "address": "CARRETERA N 301-A KM. S/N",
 "ccaaId": "07",
@@ -129372,7 +129359,7 @@
 "postalCode": "41600",
 "province": "SEVILLA",
 "provinceId": "41",
-"schedule": "L-D: 06:00-22:00",
+"schedule": "L-S: 06:00-22:00; D: 07:30-15:00",
 "sign": "MOEVE"
 },
 "7389": {
