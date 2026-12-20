@@ -96537,6 +96537,19 @@
 "schedule": "L-V: 07:00-21:45; S-D: 08:00-21:45",
 "sign": "REPSOL"
 },
+"4308": {
+"address": "CARRETERA LR-283 KM. 14,2",
+"ccaaId": "17",
+"lat": 42.049917,
+"locality": "RINCON OLIVEDO O CASAS",
+"lon": -1.956722,
+"municipality": "Cervera del Río Alhama",
+"postalCode": "26527",
+"province": "RIOJA (LA)",
+"provinceId": "26",
+"schedule": "L-S: 07:00-21:00",
+"sign": "E.S. RIO LINARES"
+},
 "4309": {
 "address": "AVENIDA DE QUEL, 44",
 "ccaaId": "17",
