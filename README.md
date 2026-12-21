@@ -11,6 +11,7 @@ the `main` branch; this branch holds data only.
 - `latest.json` — the newest day of `prices/`, uncompressed; the app and the web fall back
   to it when the Ministry does not answer them.
 
-When the Ministry does not answer the job, a day holds the prices that
-geoportalgasolineras.es showed at the time of the run, marked `"source": "geoportal"`;
-the official history replaces it once the Ministry answers again within a week.
+The official history is archived from a machine in Spain, since the Ministry does not
+answer GitHub's runners. Until it has run, a day holds the prices that
+geoportalgasolineras.es showed at the time of GitHub's last run, marked
+`"source": "geoportal"`; the official history replaces it within a week.
