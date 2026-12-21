@@ -1,0 +1,19 @@
+# docker compose up -d --build   (in a copy of this directory on the NAS)
+services:
+  openfuel-archive:
+    build: .
+    image: openfuel-archive:latest
+    container_name: openfuel-archive
+    restart: unless-stopped
+    init: true            # so `docker stop` does not wait for the sleep
+    mem_limit: 512m
+    environment:
+      INTERVAL_HOURS: "3"
+      # SINCE: "01-01-2026"   # once, to fill in further back than a week
+    volumes:
+      - ./data:/data
+      # The NAS's key, which GitHub knows as PabloSoage's; read-only.
+      - /home/Varuna/.ssh/id_ed25519:/ssh/id_ed25519:ro
+    logging:
+      driver: json-file
+      options: { max-size: "1m", max-file: "3" }

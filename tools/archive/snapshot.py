@@ -14,10 +14,17 @@ so a day lost to a bad run is filled in by the next one.
 
 Since 11 December 2026 the Ministry's new host (energia.serviciosmin.gob.es) times
 out every connection from GitHub's runners while answering from Spain in seconds.
-When it does not answer, the run stores today's prices as the geoportal shows them
-now ("source": "geoportal"). A later run that reaches the Ministry replaces such a
-day, within the last week, with the official history. If the geoportal does not
-answer either, the run only warns: the next run, a few hours later, tries again.
+So two machines write the branch (tools/nas/):
+
+- the owner's NAS, in Spain (--source official): the official history of every
+  past day, every few hours;
+- GitHub (--source auto): the Ministry if it answers, otherwise today's prices as
+  the geoportal shows them now ("source": "geoportal"), so the archive and the
+  app's fallback keep moving if the NAS is off. If the geoportal does not answer
+  either, the run only warns: the next run, a few hours later, tries again.
+
+A day stored from the geoportal is replaced by the official history by the next
+run that reaches the Ministry, within the last week (or --since).
 
 Standard library only. Output is deterministic (sorted keys, gzip mtime 0), so a
 re-run of the same day produces no diff.
@@ -129,9 +136,10 @@ the `main` branch; this branch holds data only.
 - `latest.json` — the newest day of `prices/`, uncompressed; the app and the web fall back
   to it when the Ministry does not answer them.
 
-When the Ministry does not answer the job, a day holds the prices that
-geoportalgasolineras.es showed at the time of the run, marked `"source": "geoportal"`;
-the official history replaces it once the Ministry answers again within a week.
+The official history is archived from a machine in Spain, since the Ministry does not
+answer GitHub's runners. Until it has run, a day holds the prices that
+geoportalgasolineras.es showed at the time of GitHub's last run, marked
+`"source": "geoportal"`; the official history replaces it within a week.
 """
 
 
@@ -297,18 +305,23 @@ def from_geoportal(path, day):
     return data.get("published") != f"{day:%d/%m/%Y} 0:00:00"
 
 
-def missing_days(out, yesterday):
-    """The days of the last week not archived from the official history yet (never
-    before the first one), then yesterday."""
+def official(out, day):
+    """True if `day` is stored from the official history."""
+    path = price_path(out, day)
+    return os.path.exists(path) and not from_geoportal(path, day)
+
+
+def missing_days(out, yesterday, since=None):
+    """The days of the last week (or since `since`) not archived from the official
+    history yet, never before the first archived day unless `since` says so, then
+    yesterday."""
     archived = sorted(
         name[:10] for _, _, files in os.walk(os.path.join(out, "prices")) for name in files if name.endswith(".json.gz")
     )
-    first = dt.date.fromisoformat(archived[0]) if archived else yesterday
-    days = [yesterday - dt.timedelta(days=n) for n in range(CATCH_UP_DAYS, 0, -1)]
-    return [
-        d for d in days
-        if d >= first and (not os.path.exists(price_path(out, d)) or from_geoportal(price_path(out, d), d))
-    ] + [yesterday]
+    first = since or (dt.date.fromisoformat(archived[0]) if archived else yesterday)
+    start = since or yesterday - dt.timedelta(days=CATCH_UP_DAYS)
+    days = [start + dt.timedelta(days=n) for n in range((yesterday - start).days)]
+    return [d for d in days if d >= first and not official(out, d)] + [yesterday]
 
 
 def geoportal_snapshot(out, today):
@@ -325,7 +338,12 @@ def geoportal_snapshot(out, today):
         print(f"::warning::the geoportal does not answer either ({getattr(e, 'reason', e)}): "
               "nothing archived this run", flush=True)
         return 0
-    return write_snapshot(out, today, published, fuels, stations, current=True, source="geoportal")
+    # While yesterday's official history is there (the NAS archived it), its station
+    # list is the better one: rewriting it from the geoportal three times a day would
+    # only flip the file back and forth between the two sources.
+    yesterday = today - dt.timedelta(days=1)
+    return write_snapshot(out, today, published, fuels, stations, current=True, source="geoportal",
+                          write_stations=not official(out, yesterday))
 
 
 def main():
@@ -333,10 +351,13 @@ def main():
     parser.add_argument("--out", required=True, help="checkout of the archive branch")
     parser.add_argument("--date", help="dd-mm-yyyy; default: yesterday in Europe/Madrid, plus missing days")
     parser.add_argument("--source", choices=("auto", "official", "geoportal"), default="auto",
-                        help="data source (default: auto, falls back to geoportal if official is unreachable)")
+                        help="auto (GitHub): the Ministry, or today's prices from the geoportal if it does not "
+                             "answer; official (the NAS, in Spain): only the official history; geoportal: only it")
+    parser.add_argument("--since", help="dd-mm-yyyy: fill in every day from then on that lacks the official history")
     args = parser.parse_args()
 
     today = dt.datetime.now(ZoneInfo("Europe/Madrid")).date()
+    yesterday = today - dt.timedelta(days=1)
     if args.source == "geoportal":
         return geoportal_snapshot(args.out, today)
 
@@ -344,7 +365,14 @@ def main():
     if args.date:
         days = [dt.datetime.strptime(args.date, "%d-%m-%Y").date()]
     else:
-        days = missing_days(args.out, today - dt.timedelta(days=1))
+        since = dt.datetime.strptime(args.since, "%d-%m-%Y").date() if args.since else None
+        days = missing_days(args.out, yesterday, since)
+        if args.source == "official" and official(args.out, yesterday):
+            # Nothing new since the last run: the official history of a past day never changes.
+            days = days[:-1]
+            if not days:
+                print("Nothing missing: the official history is archived up to yesterday.")
+                return 0
         if args.source == "auto":
             # A short probe: from GitHub's runners the Ministry has timed out every time
             # since 11 December 2026, and 12 minutes of retries there would buy nothing.
@@ -364,7 +392,7 @@ def main():
     failed = []
     for day in days:
         try:
-            if archive(args.out, day, current=not args.date and day == days[-1], data=prefetched.get(day)) != 0:
+            if archive(args.out, day, current=not args.date and day == yesterday, data=prefetched.get(day)) != 0:
                 failed.append(day)
         except Exception as e:  # reported below, and the run still fails
             print(f"{day}: {e}", file=sys.stderr)
@@ -383,7 +411,7 @@ def archive(out, day, current, data=None):
     return write_snapshot(out, day, data.get("Fecha"), fuels, stations, current)
 
 
-def write_snapshot(out, day, published, fuels, stations, current, source=None):
+def write_snapshot(out, day, published, fuels, stations, current, source=None, write_stations=True):
     if not stations or not fuels:
         print(f"{day}: empty response, nothing written", file=sys.stderr)
         return 2
@@ -401,10 +429,11 @@ def write_snapshot(out, day, published, fuels, stations, current, source=None):
     # day must not roll it back, or the next daily run flips it again.
     stations_changed = False
     if current:
-        stations_changed = write_if_changed(
-            os.path.join(out, "stations.json"),
-            json.dumps(stations, ensure_ascii=False, sort_keys=True, indent=0) + "\n",
-        )
+        if write_stations:
+            stations_changed = write_if_changed(
+                os.path.join(out, "stations.json"),
+                json.dumps(stations, ensure_ascii=False, sort_keys=True, indent=0) + "\n",
+            )
         # Yesterday's official history must not replace today's geoportal prices in
         # the app's fallback: latest.json only moves forward.
         latest = os.path.join(out, "latest.json")
