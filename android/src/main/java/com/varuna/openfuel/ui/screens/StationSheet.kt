@@ -23,6 +23,7 @@ import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -55,6 +56,7 @@ import com.varuna.openfuel.core.discount.EffectivePriceCalculator
 import com.varuna.openfuel.core.fiscal.FiscalBreakdown
 import com.varuna.openfuel.core.geo.Geo
 import com.varuna.openfuel.core.model.Fuel
+import com.varuna.openfuel.ui.HistoryRange
 import com.varuna.openfuel.ui.MainViewModel
 import com.varuna.openfuel.ui.StationDetail
 import com.varuna.openfuel.ui.UiState
@@ -237,6 +239,47 @@ fun StationSheet(detail: StationDetail, ui: UiState, vm: MainViewModel) {
                     detail.historyLoading -> CircularProgressIndicator(Modifier.padding(8.dp))
                     detail.history.size < 2 -> Text(stringResource(R.string.history_none), style = MaterialTheme.typography.bodySmall)
                     else -> HistoryChart(detail.history, Modifier.fillMaxWidth().height(160.dp))
+                }
+            }
+
+            item {
+                HorizontalDivider(Modifier.padding(vertical = 8.dp))
+                SectionTitle(stringResource(R.string.section_long_history))
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    HistoryRange.entries.forEach { range ->
+                        FilterChip(
+                            selected = detail.longRange == range,
+                            onClick = { vm.loadLongHistory(range) },
+                            label = { Text(stringResource(rangeLabel(range))) },
+                        )
+                    }
+                }
+                when {
+                    detail.longRange == null ->
+                        Text(stringResource(R.string.long_history_hint), style = MaterialTheme.typography.bodySmall)
+                    detail.longLoading -> CircularProgressIndicator(Modifier.padding(8.dp))
+                    detail.longFailed || detail.longHistory.size < 2 ->
+                        Text(stringResource(R.string.long_history_none), style = MaterialTheme.typography.bodySmall)
+                    else -> {
+                        HistoryChart(
+                            detail.longHistory,
+                            Modifier.fillMaxWidth().height(160.dp),
+                            reference = detail.longNational,
+                            gapDays = if (detail.longRange == HistoryRange.YEAR) 1 else 45,
+                        )
+                        Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                            Text(
+                                stringResource(R.string.long_history_station),
+                                color = MaterialTheme.colorScheme.primary,
+                                style = MaterialTheme.typography.labelSmall,
+                            )
+                            Text(
+                                stringResource(R.string.long_history_national),
+                                color = MaterialTheme.colorScheme.tertiary,
+                                style = MaterialTheme.typography.labelSmall,
+                            )
+                        }
+                    }
                 }
                 Spacer(Modifier.height(32.dp))
             }

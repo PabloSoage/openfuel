@@ -9,11 +9,14 @@ import com.varuna.openfuel.core.analysis.RelativeMargin
 import com.varuna.openfuel.core.discount.DiscountPlan
 import com.varuna.openfuel.core.discount.EffectivePriceCalculator
 import com.varuna.openfuel.core.geo.Geo
+import com.varuna.openfuel.core.history.HistoryPoint
+import com.varuna.openfuel.core.history.PriceHistory
 import com.varuna.openfuel.core.model.Fuel
 import com.varuna.openfuel.core.model.RegionSelection
 import com.varuna.openfuel.core.model.Station
 import com.varuna.openfuel.core.search.LocalSearch
 import com.varuna.openfuel.core.search.Place
+import com.varuna.openfuel.data.PricePoint
 import com.varuna.openfuel.data.Settings
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -327,7 +330,81 @@ class MainViewModel(private val container: AppContainer) : ViewModel() {
 
     fun closeStation() {
         detailJob?.cancel()
+        longJob?.cancel()
         _detail.value = null
+    }
+
+    // --- long history (yearly packages since 2007) --------------------------------
+
+    private val _history = MutableStateFlow(HistoryState())
+    val history: StateFlow<HistoryState> = _history
+    private var historyJob: Job? = null
+    private var longJob: Job? = null
+
+    /** National or provincial average of the selected fuel over [range]. */
+    fun loadHistory(range: HistoryRange = _history.value.range, provinceId: String? = _history.value.provinceId) {
+        historyJob?.cancel()
+        _history.update { it.copy(range = range, provinceId = provinceId, loading = true, failed = false) }
+        historyJob = viewModelScope.launch {
+            val fuel = store.current().fuel
+            val packages = container.history
+            val result = withContext(Dispatchers.IO) {
+                runCatching {
+                    val points = packages.years(fromYear(range)) { year ->
+                        if (provinceId == null) packages.national(year, fuel) else packages.province(year, provinceId, fuel)
+                    }
+                    shape(range, points) to packages.latestNational(fuel)
+                }.getOrNull()
+            }
+            _history.update {
+                if (it.range != range || it.provinceId != provinceId) it
+                else it.copy(
+                    points = result?.first.orEmpty(),
+                    nationalNow = result?.second?.let { p -> PricePoint(p.day, p.price) } ?: it.nationalNow,
+                    loading = false,
+                    failed = result?.first.isNullOrEmpty(),
+                )
+            }
+        }
+    }
+
+    /** The open station's prices over [range], with the national average behind them. */
+    fun loadLongHistory(range: HistoryRange) {
+        val station = _detail.value?.station ?: return
+        longJob?.cancel()
+        _detail.update { it?.copy(longRange = range, longLoading = true, longFailed = false) }
+        longJob = viewModelScope.launch {
+            val fuel = store.current().fuel
+            val packages = container.history
+            val result = withContext(Dispatchers.IO) {
+                runCatching {
+                    val from = fromYear(range)
+                    val own = packages.years(from) { packages.station(it, station.provinceId, station.id, fuel) }
+                    val national = packages.years(from) { packages.national(it, fuel) }
+                    shape(range, own) to shape(range, national)
+                }.getOrNull()
+            }
+            _detail.update { d ->
+                if (d?.station?.id != station.id || d.longRange != range) d
+                else d.copy(
+                    longHistory = result?.first.orEmpty(),
+                    longNational = result?.second.orEmpty(),
+                    longLoading = false,
+                    longFailed = result?.first.isNullOrEmpty(),
+                )
+            }
+        }
+    }
+
+    private fun fromYear(range: HistoryRange): Int =
+        range.years?.let { today().year - it } ?: PriceHistory.FIRST_YEAR
+
+    /** The last 365 days day by day; longer ranges as monthly means, fewer points to draw. */
+    private fun shape(range: HistoryRange, points: List<HistoryPoint>): List<PricePoint> {
+        val today = today()
+        val kept = range.years?.let { years -> points.filter { it.day > today.minusYears(years.toLong()) } } ?: points
+        val shaped = if (range == HistoryRange.YEAR) kept else PriceHistory.monthly(kept)
+        return shaped.map { PricePoint(it.day, it.price) }
     }
 
     // --- derivations -------------------------------------------------------

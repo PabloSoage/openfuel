@@ -9,25 +9,39 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.varuna.openfuel.R
 import com.varuna.openfuel.data.PricePoint
 import com.varuna.openfuel.util.Format
+import java.time.LocalDate
 
-/** A line per day; missing days are gaps, not interpolations. */
+/**
+ * A line per series; days missing for longer than [gapDays] are gaps, not interpolations.
+ * [reference] (the national average, say) is drawn thinner, behind [points].
+ */
 @Composable
-fun HistoryChart(points: List<PricePoint>, modifier: Modifier) {
+fun HistoryChart(
+    points: List<PricePoint>,
+    modifier: Modifier,
+    reference: List<PricePoint> = emptyList(),
+    gapDays: Int = 1,
+) {
     val line = MaterialTheme.colorScheme.primary
+    val second = MaterialTheme.colorScheme.tertiary
     val grid = MaterialTheme.colorScheme.outlineVariant
-    val min = points.minOf { it.price }
-    val max = points.maxOf { it.price }
-    val first = points.first().day
-    val last = points.last().day
+    val all = points + reference
+    val min = all.minOf { it.price }
+    val max = all.maxOf { it.price }
+    val first = all.minOf { it.day }
+    val last = all.maxOf { it.day }
     val spanDays = (last.toEpochDay() - first.toEpochDay()).coerceAtLeast(1)
     val range = (max - min).takeIf { it > 1e-9 } ?: 0.01
+    val years = last.year - first.year >= 2
 
     Column {
         Row(Modifier.fillMaxWidth()) {
@@ -38,26 +52,41 @@ fun HistoryChart(points: List<PricePoint>, modifier: Modifier) {
             val padding = 6.dp.toPx()
             val w = size.width - 2 * padding
             val h = size.height - 2 * padding
-            fun x(p: PricePoint) = padding + w * (p.day.toEpochDay() - first.toEpochDay()) / spanDays.toFloat()
+            fun x(day: LocalDate) = padding + w * (day.toEpochDay() - first.toEpochDay()) / spanDays.toFloat()
             fun y(price: Double) = padding + h * (1f - ((price - min) / range).toFloat())
 
             drawLine(grid, Offset(padding, y(max)), Offset(size.width - padding, y(max)))
             drawLine(grid, Offset(padding, y(min)), Offset(size.width - padding, y(min)))
-
-            val path = Path()
-            var previousDay: Long? = null
-            points.forEach { p ->
-                val d = p.day.toEpochDay()
-                val previous = previousDay
-                if (previous == null || d - previous > 1) path.moveTo(x(p), y(p.price)) else path.lineTo(x(p), y(p.price))
-                previousDay = d
+            if (reference.isNotEmpty()) series(reference, second, 1.5f, gapDays, ::x, ::y)
+            if (points.isNotEmpty()) {
+                series(points, line, 2f, gapDays, ::x, ::y)
+                val end = points.last()
+                drawCircle(line, radius = 4.dp.toPx(), center = Offset(x(end.day), y(end.price)))
             }
-            drawPath(path, line, style = Stroke(width = 2.dp.toPx()))
-            points.lastOrNull()?.let { drawCircle(line, radius = 4.dp.toPx(), center = Offset(x(it), y(it.price))) }
         }
         Row(Modifier.fillMaxWidth()) {
-            Text(Format.day(first), style = MaterialTheme.typography.labelSmall, modifier = Modifier.weight(1f))
-            Text(Format.day(last), style = MaterialTheme.typography.labelSmall)
+            val label = { d: LocalDate -> if (years) d.year.toString() else Format.day(d) }
+            Text(label(first), style = MaterialTheme.typography.labelSmall, modifier = Modifier.weight(1f))
+            Text(label(last), style = MaterialTheme.typography.labelSmall)
         }
     }
+}
+
+private fun DrawScope.series(
+    points: List<PricePoint>,
+    color: Color,
+    widthDp: Float,
+    gapDays: Int,
+    x: (LocalDate) -> Float,
+    y: (Double) -> Float,
+) {
+    val path = Path()
+    var previousDay: Long? = null
+    points.forEach { p ->
+        val d = p.day.toEpochDay()
+        val previous = previousDay
+        if (previous == null || d - previous > gapDays) path.moveTo(x(p.day), y(p.price)) else path.lineTo(x(p.day), y(p.price))
+        previousDay = d
+    }
+    drawPath(path, color, style = Stroke(width = widthDp * density))
 }

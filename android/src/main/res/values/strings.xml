@@ -166,4 +166,22 @@
     <string name="update_download_failed">The download failed.</string>
     <string name="update_choose_installer">Install with</string>
     <string name="update_other_installer">Other installer…</string>
+    <string name="action_history">Price history</string>
+    <string name="history_title">History · %1$s</string>
+    <string name="history_average_now">Average now</string>
+    <string name="history_average_spain">Spain: %1$s €/l (%2$s)</string>
+    <string name="history_average_spain_unknown">Spain: not available yet</string>
+    <string name="history_average_region">Your region: %1$s €/l across %2$d stations</string>
+    <string name="history_range_year">1 year</string>
+    <string name="history_range_five">5 years</string>
+    <string name="history_range_all">Since 2007</string>
+    <string name="history_scope_spain">All of Spain</string>
+    <string name="history_unavailable">The history could not be downloaded.</string>
+    <string name="history_monthly">Monthly averages.</string>
+    <string name="history_source">The Ministry\'s official history since 2007, packaged by year in this project\'s GitHub releases and kept on the phone once downloaded.</string>
+    <string name="section_long_history">Since 2007</string>
+    <string name="long_history_hint">Pick a range to download this station\'s history.</string>
+    <string name="long_history_none">No history for this station and fuel.</string>
+    <string name="long_history_station">— This station</string>
+    <string name="long_history_national">— Average in Spain</string>
 </resources>

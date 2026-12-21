@@ -52,6 +52,28 @@ data class StationDetail(
     val historyLoading: Boolean = true,
     val relative: RelativeMargin.Result? = null,
     val ownAverage: OwnAverage.Result? = null,
+    /** Since 2007 (yearly packages): null until asked for. */
+    val longRange: HistoryRange? = null,
+    val longHistory: List<PricePoint> = emptyList(),
+    /** The national average over the same days, drawn behind the station. */
+    val longNational: List<PricePoint> = emptyList(),
+    val longLoading: Boolean = false,
+    val longFailed: Boolean = false,
+)
+
+/** How far back the long history goes; beyond a year, monthly means. */
+enum class HistoryRange(val years: Int?) { YEAR(1), FIVE_YEARS(5), ALL(null) }
+
+/** The history screen: averages since 2007, for Spain or one province. */
+data class HistoryState(
+    val range: HistoryRange = HistoryRange.YEAR,
+    /** null = all of Spain. */
+    val provinceId: String? = null,
+    val points: List<PricePoint> = emptyList(),
+    val loading: Boolean = false,
+    val failed: Boolean = false,
+    /** The newest national average in the packages, and its day. */
+    val nationalNow: PricePoint? = null,
 )
 
 /** Where the map should go. [key] changes on every request, so the same place can be asked for twice. */

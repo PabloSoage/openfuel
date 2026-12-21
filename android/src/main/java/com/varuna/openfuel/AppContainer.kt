@@ -2,6 +2,10 @@ package com.varuna.openfuel
 
 import android.content.Context
 import com.varuna.openfuel.core.brand.BrandCatalog
+import com.varuna.openfuel.core.history.PriceHistory
+import com.varuna.openfuel.data.FileHistoryCache
+import com.varuna.openfuel.ui.MainViewModel
+import java.io.File
 import com.varuna.openfuel.core.net.FaviconFetcher
 import com.varuna.openfuel.core.net.GeoportalApi
 import com.varuna.openfuel.core.net.HttpClient
@@ -29,6 +33,9 @@ class AppContainer(context: Context) {
     /** Address search; its usage policy requires this identifying User-Agent. */
     val nominatim = Nominatim(http)
     val updates = AppUpdate(http)
+    /** Yearly history packages from GitHub releases; a province file can take a while on a slow line. */
+    val historyCache = FileHistoryCache(File(context.filesDir, "history"))
+    val history = PriceHistory(JdkHttpClient(USER_AGENT, readTimeoutMs = 60_000), historyCache) { MainViewModel.today() }
 
     companion object {
         val USER_AGENT = "openfuel/${BuildConfig.VERSION_NAME} (+https://github.com/PabloSoage/openfuel)"

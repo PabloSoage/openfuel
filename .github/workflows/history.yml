@@ -1,0 +1,56 @@
+name: history
+
+# The current year's price-history package (release `history-YYYY`, see
+# tools/history/build.py): the archive branch's days on top of the package
+# already published, so the app can show this year's averages and every station's
+# prices up to today. Past years were built once, from the Ministry, on the NAS.
+# In the first week of January last year's package is finished as well.
+
+on:
+  schedule:
+    - cron: '47 6,14,22 * * *'   # after the archive job and the NAS
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: history
+  cancel-in-progress: false
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Check out the archive branch
+        run: |
+          git fetch --depth 1 origin archive
+          git worktree add --detach archive-wt FETCH_HEAD
+
+      - name: Build and upload
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          year=$(TZ=Europe/Madrid date +%Y)
+          years="$year"
+          if [ "$(TZ=Europe/Madrid date +%-j)" -le 7 ]; then years="$((year - 1)) $year"; fi
+          for y in $years; do
+            mkdir -p "base/$y" "out/$y"
+            if gh release view "history-$y" >/dev/null 2>&1; then
+              gh release download "history-$y" -D "base/$y" -p '*.json.gz'
+            fi
+            python tools/history/build.py archive --year "$y" --archive archive-wt --base "base/$y" --out "out/$y"
+            ls out/$y/*.json.gz >/dev/null 2>&1 || continue
+            if ! gh release view "history-$y" >/dev/null 2>&1; then
+              sed "s/YEAR/$y/g" tools/history/RELEASE.md > notes.md
+              gh release create "history-$y" --title "Price history $y" --notes-file notes.md --latest=false
+            fi
+            gh release upload "history-$y" out/$y/*.json.gz --clobber
+          done

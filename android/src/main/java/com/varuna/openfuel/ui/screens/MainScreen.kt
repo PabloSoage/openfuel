@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.List
+import androidx.compose.material.icons.automirrored.filled.ShowChart
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.FilterList
 import androidx.compose.material.icons.filled.Map
@@ -59,7 +60,7 @@ import com.varuna.openfuel.ui.map.StationMap
 import com.varuna.openfuel.util.DeviceLocation
 import kotlinx.coroutines.launch
 
-private enum class Screen { MAP, LIST, SETTINGS }
+private enum class Screen { MAP, LIST, SETTINGS, HISTORY }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -120,6 +121,11 @@ fun MainScreen(vm: MainViewModel) {
         SettingsScreen(ui = ui, vm = vm, onBack = { screen = Screen.MAP })
         return
     }
+    if (screen == Screen.HISTORY) {
+        BackHandler { screen = Screen.MAP }
+        HistoryScreen(ui = ui, vm = vm, onBack = { screen = Screen.MAP })
+        return
+    }
 
     Scaffold(
         topBar = {
@@ -147,6 +153,9 @@ fun MainScreen(vm: MainViewModel) {
                         IconButton(onClick = { screen = Screen.MAP }) {
                             Icon(Icons.Filled.Map, contentDescription = stringResource(R.string.action_map))
                         }
+                    }
+                    IconButton(onClick = { screen = Screen.HISTORY }) {
+                        Icon(Icons.AutoMirrored.Filled.ShowChart, contentDescription = stringResource(R.string.action_history))
                     }
                     IconButton(onClick = { screen = Screen.SETTINGS }) {
                         // A dot while a new release waits in Settings.

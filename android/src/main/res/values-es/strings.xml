@@ -164,4 +164,22 @@
     <string name="update_download_failed">La descarga falló.</string>
     <string name="update_choose_installer">Instalar con</string>
     <string name="update_other_installer">Otro instalador…</string>
+    <string name="action_history">Histórico de precios</string>
+    <string name="history_title">Histórico · %1$s</string>
+    <string name="history_average_now">Precio medio actual</string>
+    <string name="history_average_spain">España: %1$s €/l (%2$s)</string>
+    <string name="history_average_spain_unknown">España: aún no disponible</string>
+    <string name="history_average_region">Tu región: %1$s €/l en %2$d estaciones</string>
+    <string name="history_range_year">1 año</string>
+    <string name="history_range_five">5 años</string>
+    <string name="history_range_all">Desde 2007</string>
+    <string name="history_scope_spain">Toda España</string>
+    <string name="history_unavailable">No se ha podido descargar el histórico.</string>
+    <string name="history_monthly">Medias mensuales.</string>
+    <string name="history_source">Histórico oficial del Ministerio desde 2007, empaquetado por años en las releases de GitHub del proyecto y guardado en el móvil tras descargarlo.</string>
+    <string name="section_long_history">Desde 2007</string>
+    <string name="long_history_hint">Elige un periodo para descargar el histórico de esta gasolinera.</string>
+    <string name="long_history_none">No hay histórico de esta gasolinera para este carburante.</string>
+    <string name="long_history_station">— Esta gasolinera</string>
+    <string name="long_history_national">— Media de España</string>
 </resources>
