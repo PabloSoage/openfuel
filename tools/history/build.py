@@ -174,7 +174,7 @@ def cmd_official(args):
                 continue
         y = Year(year)
         days = [y_first + dt.timedelta(days=n) for n in range((y_last - y_first).days + 1)]
-        missing = []
+        missing, empty = [], []
         started = dt.datetime.now()
         with concurrent.futures.ThreadPoolExecutor(args.workers) as pool:
             # map, not as_completed: it lets go of each day once consumed, while
@@ -185,15 +185,17 @@ def cmd_official(args):
                     missing.append(d.isoformat())
                 elif result[1]:
                     y.put_day(d, *result)
-                else:
-                    missing.append(d.isoformat())
+                else:  # the Ministry answers, with no station: it has nothing for that day (21-22/05/2025)
+                    empty.append(d.isoformat())
                 result = None
                 if n % 30 == 0:
                     print(f"{year}: {n}/{len(days)} days, {(dt.datetime.now() - started).seconds} s", flush=True)
         provinces, stations = y.write(out)
         with open(marker, "w", encoding="utf-8") as f:
-            json.dump({"from": y_first.isoformat(), "to": y_last.isoformat(), "missing": sorted(missing)}, f)
-        print(f"{year}: {len(days) - len(missing)} days, {stations} stations in {provinces} provinces"
+            json.dump({"from": y_first.isoformat(), "to": y_last.isoformat(), "missing": sorted(missing),
+                       "empty": sorted(empty)}, f)
+        print(f"{year}: {len(days) - len(missing) - len(empty)} days, {stations} stations in {provinces} provinces"
+              f"{'; empty at the Ministry ' + ', '.join(sorted(empty)) if empty else ''}"
               f"{'; missing ' + ', '.join(sorted(missing)) if missing else ''}", flush=True)
         failed_any |= bool(missing)
     return 1 if failed_any else 0
