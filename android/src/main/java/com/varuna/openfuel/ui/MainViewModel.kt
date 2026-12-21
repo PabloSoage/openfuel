@@ -22,6 +22,8 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -348,14 +350,12 @@ class MainViewModel(private val container: AppContainer) : ViewModel() {
         historyJob = viewModelScope.launch {
             val fuel = store.current().fuel
             val packages = container.history
-            val result = withContext(Dispatchers.IO) {
-                runCatching {
-                    val points = packages.years(fromYear(range)) { year ->
-                        if (provinceId == null) packages.national(year, fuel) else packages.province(year, provinceId, fuel)
-                    }
-                    shape(range, points) to packages.latestNational(fuel)
-                }.getOrNull()
-            }
+            val result = runCatching {
+                val points = years(range) { year ->
+                    if (provinceId == null) packages.national(year, fuel) else packages.province(year, provinceId, fuel)
+                }
+                shape(range, points) to withContext(Dispatchers.IO) { packages.latestNational(fuel) }
+            }.getOrNull()
             _history.update {
                 if (it.range != range || it.provinceId != provinceId) it
                 else it.copy(
@@ -376,14 +376,11 @@ class MainViewModel(private val container: AppContainer) : ViewModel() {
         longJob = viewModelScope.launch {
             val fuel = store.current().fuel
             val packages = container.history
-            val result = withContext(Dispatchers.IO) {
-                runCatching {
-                    val from = fromYear(range)
-                    val own = packages.years(from) { packages.station(it, station.provinceId, station.id, fuel) }
-                    val national = packages.years(from) { packages.national(it, fuel) }
-                    shape(range, own) to shape(range, national)
-                }.getOrNull()
-            }
+            val result = runCatching {
+                val own = years(range) { packages.station(it, station.provinceId, station.id, fuel) }
+                val national = years(range) { packages.national(it, fuel) }
+                shape(range, own) to shape(range, national)
+            }.getOrNull()
             _detail.update { d ->
                 if (d?.station?.id != station.id || d.longRange != range) d
                 else d.copy(
@@ -395,6 +392,18 @@ class MainViewModel(private val container: AppContainer) : ViewModel() {
             }
         }
     }
+
+    /**
+     * [load] for every year of [range], four downloads at a time: one by one, twenty
+     * years of a province took minutes on a slow line (each is a GitHub redirect plus a file).
+     */
+    private suspend fun years(range: HistoryRange, load: (Int) -> List<HistoryPoint>?): List<HistoryPoint> =
+        coroutineScope {
+            (fromYear(range)..today().year)
+                .map { year -> async(historyIo) { load(year).orEmpty() } }
+                .awaitAll()
+                .flatten()
+        }
 
     private fun fromYear(range: HistoryRange): Int =
         range.years?.let { today().year - it } ?: PriceHistory.FIRST_YEAR
@@ -483,6 +492,7 @@ class MainViewModel(private val container: AppContainer) : ViewModel() {
 
     companion object {
         private const val STALE_MS = 30L * 60 * 1000
+        private val historyIo = Dispatchers.IO.limitedParallelism(4)
         private const val TOWN_ZOOM = 12.5
         private const val STREET_ZOOM = 15.0
         private const val STATION_ZOOM = 15.0

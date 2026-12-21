@@ -32,7 +32,7 @@ fun HistoryChart(
     gapDays: Int = 1,
 ) {
     val line = MaterialTheme.colorScheme.primary
-    val second = MaterialTheme.colorScheme.tertiary
+    val second = MaterialTheme.colorScheme.outline
     val grid = MaterialTheme.colorScheme.outlineVariant
     val all = points + reference
     val min = all.minOf { it.price }
@@ -42,6 +42,7 @@ fun HistoryChart(
     val spanDays = (last.toEpochDay() - first.toEpochDay()).coerceAtLeast(1)
     val range = (max - min).takeIf { it > 1e-9 } ?: 0.01
     val years = last.year - first.year >= 2
+    val long = spanDays > 60
 
     Column {
         Row(Modifier.fillMaxWidth()) {
@@ -65,12 +66,14 @@ fun HistoryChart(
             }
         }
         Row(Modifier.fillMaxWidth()) {
-            val label = { d: LocalDate -> if (years) d.year.toString() else Format.day(d) }
+            val label = { d: LocalDate -> if (years) d.year.toString() else if (long) d.format(DAY_YEAR) else Format.day(d) }
             Text(label(first), style = MaterialTheme.typography.labelSmall, modifier = Modifier.weight(1f))
             Text(label(last), style = MaterialTheme.typography.labelSmall)
         }
     }
 }
+
+private val DAY_YEAR = java.time.format.DateTimeFormatter.ofPattern("dd/MM/yy")
 
 private fun DrawScope.series(
     points: List<PricePoint>,
