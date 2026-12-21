@@ -63,6 +63,7 @@ class OfficialApiTest {
         assertEquals("773", snapshot.stations.single().id)
         assertEquals(1.549, snapshot.stations.single().prices.getValue(Fuel.GOA), 0.0)
         assertEquals(java.time.LocalDateTime.of(2026, 12, 18, 14, 0, 0), snapshot.publishedAt)
+        assertEquals(true, snapshot.fromArchive)
     }
 
     @Test fun `history of one province and product`() {

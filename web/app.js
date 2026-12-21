@@ -19,6 +19,7 @@ const STRINGS = {
     regionExplain: 'Only this area is downloaded: a community is under 2 MB, a province well under 1 MB.',
     allWarning: 'All of Spain is about 12 MB per update. Better on Wi-Fi.',
     loading: 'Downloading prices…', pricesOf: (f, r, n) => `Prices of ${f} · ${r} · ${n} stations`,
+    pricesArchive: (f, r, n) => `Prices of ${f}, project copy (the Ministry does not answer) · ${r} · ${n} stations`,
     loadError: 'Could not update the prices.', noRegion: 'Choose a region to start.',
     prices: 'Prices', perLitre: (p) => `${p} €/l`, withPlan: (p, n) => `With ${n}: ${p} €/l`,
     premium: 'premium', claimsNote: (d) => `What the brand says, not verified · checked ${d}`, source: 'Source',
@@ -62,6 +63,7 @@ const STRINGS = {
     regionExplain: 'Solo se descarga esta zona: una comunidad ocupa menos de 2 MB y una provincia bastante menos de 1 MB.',
     allWarning: 'Toda España son unos 12 MB por actualización. Mejor con wifi.',
     loading: 'Descargando precios…', pricesOf: (f, r, n) => `Precios del ${f} · ${r} · ${n} estaciones`,
+    pricesArchive: (f, r, n) => `Precios del ${f}, copia del proyecto (el Ministerio no responde) · ${r} · ${n} estaciones`,
     loadError: 'No se pudieron actualizar los precios.', noRegion: 'Elige una región para empezar.',
     prices: 'Precios', perLitre: (p) => `${p} €/l`, withPlan: (p, n) => `Con ${n}: ${p} €/l`,
     premium: 'premium', claimsNote: (d) => `Lo que dice la marca, sin verificar · comprobado el ${d}`, source: 'Fuente',
@@ -350,6 +352,7 @@ async function loadPrices() {
   try {
     let parsedStations;
     let publishedAt;
+    let fromArchive = false;
     try {
       const parts = await Promise.all(core.selectionUrls(sel).map((u) => json(u, { headers: { Accept: 'application/json' } })));
       if (token !== state.loadToken) return;
@@ -368,10 +371,12 @@ async function loadPrices() {
       if (!arch.stations.length) throw officialErr;
       parsedStations = new Map(arch.stations.map((s) => [s.id, s]));
       publishedAt = arch.publishedAt;
+      fromArchive = true;
     }
     state.stations = [...parsedStations.values()];
     state.byId = parsedStations;
     state.publishedAt = publishedAt;
+    state.fromArchive = fromArchive;
     refresh();
     frame();
   } catch (e) {
@@ -387,7 +392,7 @@ function refresh() {
   renderMap();
   if (state.view === 'list') renderList();
   if (state.openId) renderPanel();
-  status(T.pricesOf(state.publishedAt.replace(/:\d\d$/, ''), regionSummary(settings.region), state.rows.length));
+  status((state.fromArchive ? T.pricesArchive : T.pricesOf)(state.publishedAt.replace(/:\d\d$/, ''), regionSummary(settings.region), state.rows.length));
 }
 
 function status(text, error = false) {

@@ -47,6 +47,7 @@
     <string name="status_loading">Loading prices…</string>
     <string name="status_prices_of">Prices of %1$s · %2$s · %3$d stations</string>
     <string name="status_offline">Offline: showing prices of %1$s</string>
+    <string name="status_prices_archive">Prices of %1$s, project copy (the Ministry does not answer) · %2$s · %3$d stations</string>
     <string name="status_error">Could not update the prices.</string>
 
     <!-- Station sheet -->

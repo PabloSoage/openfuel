@@ -252,6 +252,8 @@ private fun StatusLine(ui: UiState, modifier: Modifier) {
         ui.refreshFailed && settings.publishedAt != null ->
             stringResource(R.string.status_offline, settings.publishedAt)
         ui.refreshFailed -> stringResource(R.string.status_error)
+        settings.publishedAt != null && settings.publishedFromArchive ->
+            stringResource(R.string.status_prices_archive, settings.publishedAt, region, ui.rows.size)
         settings.publishedAt != null ->
             stringResource(R.string.status_prices_of, settings.publishedAt, region, ui.rows.size)
         else -> stringResource(R.string.status_loading)

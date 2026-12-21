@@ -21,6 +21,8 @@ data class OfficialSnapshot(
     val stations: List<Station>,
     /** Station objects that could not be read (no id or no coordinates). */
     val skipped: Int,
+    /** The Ministry did not answer: this is the copy in the project's `archive` branch. */
+    val fromArchive: Boolean = false,
 )
 
 /**
@@ -141,7 +143,7 @@ object OfficialApiParser {
             }
         }
         if (stations.isEmpty()) throw OfficialApiException("Empty archive snapshot")
-        return OfficialSnapshot(parseFecha(latest.string("published")), stations, skipped = 0)
+        return OfficialSnapshot(parseFecha(latest.string("published")), stations, skipped = 0, fromArchive = true)
     }
 
     private fun envelope(body: String): JsonObject {

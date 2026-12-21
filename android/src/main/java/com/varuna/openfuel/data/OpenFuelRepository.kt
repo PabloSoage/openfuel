@@ -78,7 +78,7 @@ class OpenFuelRepository(
             db.prices().insertCurrent(snapshot.stations.flatMap { it.priceEntities() })
         }
         val published = snapshot.publishedAt?.format(FECHA_OUT)
-        settings.markRefreshed(System.currentTimeMillis(), published)
+        settings.markRefreshed(System.currentTimeMillis(), published, snapshot.fromArchive)
         RefreshOutcome(snapshot.stations.size, snapshot.skipped, snapshot.publishedAt)
     }
 

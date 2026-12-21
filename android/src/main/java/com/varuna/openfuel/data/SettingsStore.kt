@@ -29,6 +29,8 @@ data class Settings(
     val lastRefreshAt: Long,
     /** `Fecha` of the last official response, as the API wrote it. */
     val publishedAt: String?,
+    /** The last refresh came from the project's archive because the Ministry did not answer. */
+    val publishedFromArchive: Boolean = false,
     /** Look for a new release on GitHub when the app starts. */
     val checkUpdates: Boolean = true,
 )
@@ -45,6 +47,7 @@ class SettingsStore(private val context: Context) {
         val RADIUS_KM = intPreferencesKey("radius_km")
         val LAST_REFRESH = longPreferencesKey("last_refresh_at")
         val PUBLISHED_AT = stringPreferencesKey("published_at")
+        val PUBLISHED_FROM_ARCHIVE = booleanPreferencesKey("published_from_archive")
         val TAX_SCHEDULE_JSON = stringPreferencesKey("tax_schedule_json")
         val TAX_SCHEDULE_CHECKED = longPreferencesKey("tax_schedule_checked_at")
         val CHECK_UPDATES = booleanPreferencesKey("check_updates_on_start")
@@ -60,6 +63,7 @@ class SettingsStore(private val context: Context) {
             radiusKm = p[Keys.RADIUS_KM] ?: DEFAULT_RADIUS_KM,
             lastRefreshAt = p[Keys.LAST_REFRESH] ?: 0L,
             publishedAt = p[Keys.PUBLISHED_AT],
+            publishedFromArchive = p[Keys.PUBLISHED_FROM_ARCHIVE] ?: false,
             checkUpdates = p[Keys.CHECK_UPDATES] ?: true,
         )
     }
@@ -100,9 +104,10 @@ class SettingsStore(private val context: Context) {
 
     suspend fun setCheckUpdates(on: Boolean) = context.dataStore.edit { it[Keys.CHECK_UPDATES] = on }
 
-    suspend fun markRefreshed(at: Long, publishedAt: String?) = context.dataStore.edit { p ->
+    suspend fun markRefreshed(at: Long, publishedAt: String?, fromArchive: Boolean) = context.dataStore.edit { p ->
         p[Keys.LAST_REFRESH] = at
         if (publishedAt != null) p[Keys.PUBLISHED_AT] = publishedAt else p.remove(Keys.PUBLISHED_AT)
+        p[Keys.PUBLISHED_FROM_ARCHIVE] = fromArchive
     }
 
     suspend fun cachedTaxSchedule(): Pair<String?, Long> {

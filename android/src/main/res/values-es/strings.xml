@@ -45,6 +45,7 @@
     <string name="status_loading">Cargando precios…</string>
     <string name="status_prices_of">Precios del %1$s · %2$s · %3$d estaciones</string>
     <string name="status_offline">Sin conexión: precios del %1$s</string>
+    <string name="status_prices_archive">Precios del %1$s, copia del proyecto (el Ministerio no responde) · %2$s · %3$d estaciones</string>
     <string name="status_error">No se pudieron actualizar los precios.</string>
 
     <!-- Ficha -->
