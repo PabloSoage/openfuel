@@ -38,7 +38,7 @@ jobs:
         with:
           fetch-depth: 0
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
 
@@ -56,10 +56,14 @@ jobs:
             git rm -rf --quiet . || true
           fi
 
+      # The station list comes from the archive job's stations.json (the geoportal only
+      # if it is missing): its 52 requests per run are what failed enrich with HTTP 503.
       - name: Plans and logos
         env:
           BATCH: ${{ github.event.inputs.batch }}
-        run: python -u tools/enrich/enrich.py --out enrichment-wt ${BATCH:+--batch "$BATCH"}
+        run: |
+          git show origin/archive:stations.json > "$RUNNER_TEMP/stations.json" || rm -f "$RUNNER_TEMP/stations.json"
+          python -u tools/enrich/enrich.py --out enrichment-wt --stations "$RUNNER_TEMP/stations.json" ${BATCH:+--batch "$BATCH"}
 
       - name: Commit and push
         working-directory: enrichment-wt

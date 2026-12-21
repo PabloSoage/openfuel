@@ -3,11 +3,12 @@ name: archive
 # Phase 3: one compact snapshot per day of every station's prices, committed to
 # the orphan branch `archive`. See tools/archive/snapshot.py.
 #
-# On 26 and 27 September 2026 the Ministry's server reset every connection: at
-# times it accepts only TLS 1.2 ciphers with RSA key exchange, which Python no
-# longer offers by default (see tls_context in snapshot.py). On top of that fix,
-# snapshot.py retries for about 12 minutes and fills in any day of the last week
-# that is missing.
+# Since 11 December 2026 the Ministry's new host times out every connection from
+# GitHub's runners (it answers from Spain in seconds). snapshot.py then stores
+# today's prices from the geoportal, three times a day so the last run of the day
+# wins; a day the geoportal does not answer is a warning, not a failure. Any day
+# of the last week still missing, or stored from the geoportal, is replaced by the
+# official history once a run reaches the Ministry.
 
 on:
   schedule:
@@ -33,7 +34,7 @@ jobs:
         with:
           fetch-depth: 0
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
 

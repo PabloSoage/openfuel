@@ -4,13 +4,20 @@
 Downloads one day of the official historic service for all of Spain and stores it
 compactly in a directory that is the checkout of the `archive` branch:
 
-    prices/YYYY/MM/YYYY-MM-DD.json.gz   {"date", "published", "fuels": {FUEL: {IDEESS: price}}}
+    prices/YYYY/MM/YYYY-MM-DD.json.gz   {"date", "published", "fuels": {FUEL: {IDEESS: price}}[, "source"]}
     stations.json                       {IDEESS: {sign, lat, lon, ...}}, rewritten only if it changed
-    README.md                           written once
+    latest.json                         the newest day, uncompressed: the app's and the web's fallback
+    README.md                           kept up to date
 
-Without --date it archives yesterday and any day of the last week still missing:
-the Ministry resets connections from GitHub's runners now and then, and a day
-lost that way is filled in by the next run.
+Without --date it archives yesterday and any day of the last week still missing,
+so a day lost to a bad run is filled in by the next one.
+
+Since 11 December 2026 the Ministry's new host (energia.serviciosmin.gob.es) times
+out every connection from GitHub's runners while answering from Spain in seconds.
+When it does not answer, the run stores today's prices as the geoportal shows them
+now ("source": "geoportal"). A later run that reaches the Ministry replaces such a
+day, within the last week, with the official history. If the geoportal does not
+answer either, the run only warns: the next run, a few hours later, tries again.
 
 Standard library only. Output is deterministic (sorted keys, gzip mtime 0), so a
 re-run of the same day produces no diff.
@@ -119,6 +126,12 @@ the `main` branch; this branch holds data only.
 - `prices/YYYY/MM/YYYY-MM-DD.json.gz` — `{"date", "published", "fuels": {FUEL: {IDEESS: price}}}`
   with prices in €/litre and fuel names as in `core/.../model/Fuel.kt`.
 - `stations.json` — station metadata, rewritten only when it changes (see git history).
+- `latest.json` — the newest day of `prices/`, uncompressed; the app and the web fall back
+  to it when the Ministry does not answer them.
+
+When the Ministry does not answer the job, a day holds the prices that
+geoportalgasolineras.es showed at the time of the run, marked `"source": "geoportal"`;
+the official history replaces it once the Ministry answers again within a week.
 """
 
 
@@ -193,39 +206,44 @@ def fetch_geoportal():
 
     fuels, stations = {}, {}
     latest_ts = None
-    with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
-        for pid, fuel_key, items in pool.map(fetch_one, tasks):
-            for item in items:
-                e = item.get("estacion") or {}
-                sid = str(e.get("id") or "").strip()
-                lat, lon = e.get("coordenadaY_dec"), e.get("coordenadaX_dec")
-                if not sid or lat is None or lon is None:
-                    continue
-                if sid not in stations:
-                    stations[sid] = {
-                        "sign": (e.get("rotulo") or "").strip(),
-                        "address": (e.get("direccion") or "").strip(),
-                        "locality": (e.get("localidad") or "").strip(),
-                        "municipality": (e.get("municipio") or "").strip(),
-                        "province": (e.get("provincia") or "").strip(),
-                        "provinceId": pid,
-                        "ccaaId": PROVINCE_CCAA[pid],
-                        "postalCode": (e.get("codPostal") or "").strip(),
-                        "schedule": (e.get("horario") or "").strip(),
-                        "lat": float(lat),
-                        "lon": float(lon),
-                    }
-                price = item.get("precio")
-                if isinstance(price, (int, float)) and price > 0:
-                    fuels.setdefault(fuel_key, {})[sid] = float(price)
-                fp, hp = (e.get("fechaPvp") or "").strip(), (e.get("horaPvp") or "").strip()
-                if fp and hp:
-                    try:
-                        ts = dt.datetime.strptime(f"{fp} {hp}", "%d/%m/%Y %H:%M")
-                        if latest_ts is None or ts > latest_ts:
-                            latest_ts = ts
-                    except ValueError:
-                        pass
+    pool = concurrent.futures.ThreadPoolExecutor(max_workers=2)
+    try:
+        results = list(pool.map(fetch_one, tasks))
+    finally:
+        # On a failure, the ~1,000 requests still queued must not be made (and retried) first.
+        pool.shutdown(wait=True, cancel_futures=True)
+    for pid, fuel_key, items in results:
+        for item in items:
+            e = item.get("estacion") or {}
+            sid = str(e.get("id") or "").strip()
+            lat, lon = e.get("coordenadaY_dec"), e.get("coordenadaX_dec")
+            if not sid or lat is None or lon is None:
+                continue
+            if sid not in stations:
+                stations[sid] = {
+                    "sign": (e.get("rotulo") or "").strip(),
+                    "address": (e.get("direccion") or "").strip(),
+                    "locality": (e.get("localidad") or "").strip(),
+                    "municipality": (e.get("municipio") or "").strip(),
+                    "province": (e.get("provincia") or "").strip(),
+                    "provinceId": pid,
+                    "ccaaId": PROVINCE_CCAA[pid],
+                    "postalCode": (e.get("codPostal") or "").strip(),
+                    "schedule": (e.get("horario") or "").strip(),
+                    "lat": float(lat),
+                    "lon": float(lon),
+                }
+            price = item.get("precio")
+            if isinstance(price, (int, float)) and price > 0:
+                fuels.setdefault(fuel_key, {})[sid] = float(price)
+            fp, hp = (e.get("fechaPvp") or "").strip(), (e.get("horaPvp") or "").strip()
+            if fp and hp:
+                try:
+                    ts = dt.datetime.strptime(f"{fp} {hp}", "%d/%m/%Y %H:%M")
+                    if latest_ts is None or ts > latest_ts:
+                        latest_ts = ts
+                except ValueError:
+                    pass
 
     published = (latest_ts or dt.datetime.now(ZoneInfo("Europe/Madrid"))).strftime("%d/%m/%Y %H:%M:%S")
     return published, fuels, stations
@@ -263,14 +281,51 @@ def price_path(out, day):
     return os.path.join(out, "prices", f"{day:%Y}", f"{day:%m}", f"{day.isoformat()}.json.gz")
 
 
+def from_geoportal(path, day):
+    """True for a day stored from the geoportal, which the official history should replace.
+
+    Files written before the "source" field existed are recognised by their timestamp:
+    the official history of a day is always published as "dd/mm/yyyy 0:00:00".
+    """
+    try:
+        with gzip.open(path, "rt", encoding="utf-8") as f:
+            data = json.load(f)
+    except (OSError, ValueError):
+        return True  # unreadable: worth replacing
+    if "source" in data:
+        return data["source"] == "geoportal"
+    return data.get("published") != f"{day:%d/%m/%Y} 0:00:00"
+
+
 def missing_days(out, yesterday):
-    """The days of the last week not archived yet (never before the first one), then yesterday."""
+    """The days of the last week not archived from the official history yet (never
+    before the first one), then yesterday."""
     archived = sorted(
         name[:10] for _, _, files in os.walk(os.path.join(out, "prices")) for name in files if name.endswith(".json.gz")
     )
     first = dt.date.fromisoformat(archived[0]) if archived else yesterday
     days = [yesterday - dt.timedelta(days=n) for n in range(CATCH_UP_DAYS, 0, -1)]
-    return [d for d in days if d >= first and not os.path.exists(price_path(out, d))] + [yesterday]
+    return [
+        d for d in days
+        if d >= first and (not os.path.exists(price_path(out, d)) or from_geoportal(price_path(out, d), d))
+    ] + [yesterday]
+
+
+def geoportal_snapshot(out, today):
+    """Today's prices from the geoportal. If it does not answer either, a warning, not a
+    failure: the next scheduled run tries again within hours. A 4xx is a real error."""
+    try:
+        published, fuels, stations = fetch_geoportal()
+    except urllib.error.HTTPError as e:
+        if e.code < 500 and e.code != 429:
+            raise
+        print(f"::warning::the geoportal does not answer either (HTTP {e.code}): nothing archived this run", flush=True)
+        return 0
+    except (OSError, http.client.HTTPException, json.JSONDecodeError) as e:
+        print(f"::warning::the geoportal does not answer either ({getattr(e, 'reason', e)}): "
+              "nothing archived this run", flush=True)
+        return 0
+    return write_snapshot(out, today, published, fuels, stations, current=True, source="geoportal")
 
 
 def main():
@@ -283,28 +338,27 @@ def main():
 
     today = dt.datetime.now(ZoneInfo("Europe/Madrid")).date()
     if args.source == "geoportal":
-        published, fuels, stations = fetch_geoportal()
-        return write_snapshot(args.out, today, published, fuels, stations, current=True)
+        return geoportal_snapshot(args.out, today)
 
+    prefetched = {}
     if args.date:
         days = [dt.datetime.strptime(args.date, "%d-%m-%Y").date()]
-        prefetched = {}
     else:
         days = missing_days(args.out, today - dt.timedelta(days=1))
-        prefetched = {}
         if args.source == "auto":
+            # A short probe: from GitHub's runners the Ministry has timed out every time
+            # since 11 December 2026, and 12 minutes of retries there would buy nothing.
             try:
                 prefetched[days[0]] = fetch(days[0], timeout=25, retry_waits=())
             except urllib.error.HTTPError as e:
                 if e.code < 500:
                     raise
-                print(f"official endpoint returned HTTP {e.code}, falling back to geoportal for {today}", file=sys.stderr)
-                published, fuels, stations = fetch_geoportal()
-                return write_snapshot(args.out, today, published, fuels, stations, current=True)
+                print(f"the Ministry returned HTTP {e.code}: today's prices from the geoportal instead", flush=True)
+                return geoportal_snapshot(args.out, today)
             except (OSError, http.client.HTTPException, json.JSONDecodeError) as e:
-                print(f"official endpoint unreachable ({getattr(e, 'reason', e)}), falling back to geoportal for {today}", file=sys.stderr)
-                published, fuels, stations = fetch_geoportal()
-                return write_snapshot(args.out, today, published, fuels, stations, current=True)
+                print(f"the Ministry does not answer ({getattr(e, 'reason', e)}): "
+                      "today's prices from the geoportal instead", flush=True)
+                return geoportal_snapshot(args.out, today)
 
     # One day failing must not cost the others: write what can be written, then fail the run.
     failed = []
@@ -329,15 +383,15 @@ def archive(out, day, current, data=None):
     return write_snapshot(out, day, data.get("Fecha"), fuels, stations, current)
 
 
-def write_snapshot(out, day, published, fuels, stations, current):
+def write_snapshot(out, day, published, fuels, stations, current, source=None):
     if not stations or not fuels:
         print(f"{day}: empty response, nothing written", file=sys.stderr)
         return 2
 
-    payload = json.dumps(
-        {"date": day.isoformat(), "published": published, "fuels": fuels},
-        ensure_ascii=False, sort_keys=True, separators=(",", ":"),
-    ).encode("utf-8")
+    snapshot = {"date": day.isoformat(), "published": published, "fuels": fuels}
+    if source:
+        snapshot["source"] = source
+    payload = json.dumps(snapshot, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
     path = price_path(out, day)
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "wb") as raw, gzip.GzipFile(fileobj=raw, mode="wb", mtime=0, filename="") as gz:
@@ -351,10 +405,16 @@ def write_snapshot(out, day, published, fuels, stations, current):
             os.path.join(out, "stations.json"),
             json.dumps(stations, ensure_ascii=False, sort_keys=True, indent=0) + "\n",
         )
-        write_if_changed(
-            os.path.join(out, "latest.json"),
-            payload.decode("utf-8") + "\n",
-        )
+        # Yesterday's official history must not replace today's geoportal prices in
+        # the app's fallback: latest.json only moves forward.
+        latest = os.path.join(out, "latest.json")
+        try:
+            with open(latest, encoding="utf-8") as f:
+                newest = json.load(f).get("date", "")
+        except (OSError, ValueError):
+            newest = ""
+        if day.isoformat() >= newest:
+            write_if_changed(latest, payload.decode("utf-8") + "\n")
     write_if_changed(os.path.join(out, "README.md"), README)
 
     size = os.path.getsize(path)

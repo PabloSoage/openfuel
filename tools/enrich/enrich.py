@@ -41,7 +41,6 @@ import unicodedata
 import urllib.error
 import urllib.request
 
-OFFICIAL = "https://energia.serviciosmin.gob.es/ServiciosRestCarburantes/PreciosCarburantes/EstacionesTerrestres/"
 GEOPORTAL = "https://geoportalgasolineras.es/geoportal/rest"
 USER_AGENT = "openfuel-enrich (+https://github.com/PabloSoage/openfuel)"
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -62,8 +61,8 @@ THROTTLE_MEAN_S = 4.0
 
 def tls_context():
     ctx = ssl.create_default_context()
-    # The Ministry's server, at times, speaks only TLS 1.2 with RSA key exchange, which
-    # Python stopped offering in 3.10: it then resets the handshake (see snapshot.py).
+    # The Ministry's old server, at times, spoke only TLS 1.2 with RSA key exchange, which
+    # Python stopped offering in 3.10 (see snapshot.py); kept for the geoportal's sake too.
     ctx.set_ciphers("ECDHE+AESGCM:ECDHE+CHACHA20:AES256-GCM-SHA384:AES128-GCM-SHA256")
     if os.path.exists(INTERMEDIATE):
         ctx.load_verify_locations(cafile=INTERMEDIATE)
@@ -116,15 +115,46 @@ def get_stations():
             print(f"province {pid:02d}: attempt {attempt} failed ({error}), retrying in {delay} s", file=sys.stderr)
             time.sleep(delay)
 
+    pool = concurrent.futures.ThreadPoolExecutor(max_workers=2)
+    try:
+        results = list(pool.map(fetch_province, range(1, 53)))
+    finally:
+        pool.shutdown(wait=True, cancel_futures=True)
     stations = {}
-    with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
-        for items in pool.map(fetch_province, range(1, 53)):
-            for item in items:
-                e = item.get("estacion") or {}
-                sid = str(e.get("id") or "").strip()
-                if sid and sid not in stations:
-                    stations[sid] = (e.get("rotulo") or "").strip()
+    for items in results:
+        for item in items:
+            e = item.get("estacion") or {}
+            sid = str(e.get("id") or "").strip()
+            if sid and sid not in stations:
+                stations[sid] = (e.get("rotulo") or "").strip()
     return sorted(stations.items())
+
+
+def station_list(archive_path):
+    """(IDEESS, sign) of every station, and where the list came from.
+
+    The archive job's stations.json first: it is refreshed several times a day, and
+    reading it spares the geoportal 52 requests per run. On 18-21 December 2026 those
+    requests were what failed enrich, with HTTP 503 before a single plan was asked.
+    The geoportal is asked only if there is no usable archive list; if it fails too,
+    the result is None.
+    """
+    if archive_path:
+        try:
+            archived = load(archive_path, {})
+        except (OSError, ValueError) as e:
+            print(f"archive station list unreadable ({e}): asking the geoportal", flush=True)
+            archived = {}
+        if len(archived) >= 1000:
+            return sorted((sid, (meta.get("sign") or "").strip()) for sid, meta in archived.items()), "archive"
+    try:
+        return get_stations(), "geoportal"
+    except urllib.error.HTTPError as e:
+        if e.code < 500 and e.code != 429:
+            raise
+        return None, f"HTTP {e.code}"
+    except (OSError, http.client.HTTPException, json.JSONDecodeError) as e:
+        return None, str(getattr(e, "reason", e))
 
 
 def normalise(sign):
@@ -216,7 +246,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--out", required=True, help="checkout of the enrichment branch")
     parser.add_argument("--batch", type=int, default=BATCH, help="stations asked in this run, least recently asked first")
-    parser.add_argument("--limit", type=int, default=0, help="only the first N stations of the official list (testing)")
+    parser.add_argument("--stations", help="the archive branch's stations.json; without it, the list comes from the geoportal")
+    parser.add_argument("--limit", type=int, default=0, help="only the first N stations of the list (testing)")
     parser.add_argument("--budget-min", type=float, default=60,
                         help="stop asking for plans after this many minutes and write what there is")
     args = parser.parse_args()
@@ -227,7 +258,12 @@ def main():
     now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M")
 
     classify, wrong_logo = load_brands()
-    stations = get_stations()
+    stations, source = station_list(args.stations)
+    if stations is None:
+        # A warning, not a failure: nothing is lost, the next run (3 hours later) retries.
+        print(f"::warning::no station list: the geoportal does not answer ({source}): nothing written", flush=True)
+        return 0
+    print(f"station list from the {source}", flush=True)
     if args.limit:
         stations = stations[: args.limit]
     current = {sid for sid, _ in stations}
