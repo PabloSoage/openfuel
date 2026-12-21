@@ -7,7 +7,7 @@ today's prices, a per-litre breakdown into VAT, hydrocarbon excise and the rest,
 loyalty discounts published for each station applied to the price, and the price
 history of the last days. Offline-first, no keys, no accounts, no trackers.
 
-> **Status:** Beta v0.2.4. Releases: [GitHub](https://github.com/PabloSoage/openfuel/releases).
+> **Status:** Beta v0.3.0. Releases: [GitHub](https://github.com/PabloSoage/openfuel/releases).
 
 ## Screenshots
 
@@ -84,6 +84,10 @@ onwards is not marked as confirmed yet
 - **Web version** at [pablosoage.github.io/openfuel](https://pablosoage.github.io/openfuel/),
   no install, with the same features. Its discount plans come from a job that runs every
   3 hours (below).
+- **Price history since 2007** — the average price now in Spain and in your region, the
+  average of Spain or any province over 1 year, 5 years or since 2007, and the same for
+  each station (with the national average behind it). Downloaded on demand from yearly
+  packages in this repository's releases (`history-YYYY`) and kept on the phone.
 - **When the Ministry does not answer**, the app and the web show the project's own copy
   of the latest prices (the `archive` branch) and say so in the status line.
 
@@ -92,6 +96,7 @@ onwards is not marked as confirmed yet
 | Data | Source |
 |---|---|
 | Stations, prices, history | [Ministerio para la Transición Ecológica y el Reto Demográfico](https://sede.minetur.gob.es/es-ES/datosabiertos/catalogo/precios-carburantes), `ServiciosRestCarburantes` open-data service at `energia.serviciosmin.gob.es` |
+| Price history since 2007 | The Ministry's historic service, packaged by year into the releases `history-2007` … (national and provincial daily averages, every station's daily prices; [`tools/history/`](tools/history/build.py)) |
 | Fallback prices | This repository's `archive` branch (`stations.json`, `latest.json`), when the Ministry does not answer |
 | Brand logos, discount plans | The backend of [geoportalgasolineras.es](https://geoportalgasolineras.es). Optional: when it fails the app says so and keeps what it had |
 | Logos the geoportal lacks | [Wikimedia Commons](https://commons.wikimedia.org), listed in [`brands.json`](core/src/main/resources/brands.json). Ten are public domain; the [Ballenoil](https://commons.wikimedia.org/wiki/File:Logo_Ballenoil.svg) and [Petroprix](https://commons.wikimedia.org/wiki/File:Logo_Petroprix.svg) logos are by Autopistero20502020, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), credited in the app and the web |
@@ -137,6 +142,7 @@ web/      Browser version (no build step): the same data files, logic ported to 
 |---|---|---|
 | `archive` | Compact snapshot of every station's prices, three times a day, so long-term history does not depend on how far back the official service goes. The Ministry does not answer GitHub's runners, so this job stores today's prices from the geoportal (marked as such); a container on a machine in Spain ([`tools/nas/`](tools/nas/)) replaces them with the official history of each closed day. Either one alone keeps the branch moving | `archive` branch |
 | `enrich` | Discount plans and one logo per brand, for the web: a batch of 2,500 stations every 3 hours, least recently asked first. Brands with no plan at any station are only sampled (15 stations) | `enrichment` branch |
+| `history` | Adds the `archive` branch's days to the current year's history package, three times a day; past years were built once from the Ministry | release `history-YYYY` |
 | `pages` | Publishes `web/` with the data files and the enrichment under `data/` | GitHub Pages |
 
 A source that does not answer (the geoportal, now and then) is a warning in the run, not a
