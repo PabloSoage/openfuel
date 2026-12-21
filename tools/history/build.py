@@ -149,9 +149,12 @@ def dump(path, data):
     os.replace(tmp, path)
 
 
-def official_day(day):
-    data = snapshot.fetch(day)
-    return day, snapshot.convert(data)
+def safe_official_day(day):
+    """(day, (fuels, stations)) from the Ministry, or (day, the exception)."""
+    try:
+        return day, snapshot.convert(snapshot.fetch(day))
+    except Exception as e:
+        return day, e
 
 
 def cmd_official(args):
@@ -174,18 +177,17 @@ def cmd_official(args):
         missing = []
         started = dt.datetime.now()
         with concurrent.futures.ThreadPoolExecutor(args.workers) as pool:
-            futures = {pool.submit(official_day, d): d for d in days}
-            for n, fut in enumerate(concurrent.futures.as_completed(futures), 1):
-                d = futures[fut]
-                try:
-                    _, (fuels, stations) = fut.result()
-                    if stations:
-                        y.put_day(d, fuels, stations)
-                    else:
-                        missing.append(d.isoformat())
-                except Exception as e:  # the day is listed as missing; the year is retried later
-                    print(f"{d}: {e}", file=sys.stderr, flush=True)
+            # map, not as_completed: it lets go of each day once consumed, while
+            # as_completed keeps every finished future (a whole day of Spain each).
+            for n, (d, result) in enumerate(pool.map(safe_official_day, days), 1):
+                if isinstance(result, Exception):  # listed as missing; the year is retried later
+                    print(f"{d}: {result}", file=sys.stderr, flush=True)
                     missing.append(d.isoformat())
+                elif result[1]:
+                    y.put_day(d, *result)
+                else:
+                    missing.append(d.isoformat())
+                result = None
                 if n % 30 == 0:
                     print(f"{year}: {n}/{len(days)} days, {(dt.datetime.now() - started).seconds} s", flush=True)
         provinces, stations = y.write(out)
