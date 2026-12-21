@@ -2807,19 +2807,6 @@
 "schedule": "L-V: 08:00-16:00",
 "sign": "BP COMERCIAL VALLROMANAS"
 },
-"10344": {
-"address": "CARRETERA POZO ALCON-  HUESCAR KM. 30",
-"ccaaId": "01",
-"lat": 37.817444,
-"locality": "CASTRIL",
-"lon": -2.756306,
-"municipality": "Castril",
-"postalCode": "18816",
-"province": "GRANADA",
-"provinceId": "18",
-"schedule": "L-S: 07:00-22:00; D: 08:00-22:00",
-"sign": "REPSOL"
-},
 "10345": {
 "address": "TEJINA DE GUIA. GUIA DE ISORA (CTRA. GRAL KM 120-300)",
 "ccaaId": "05",
@@ -14636,6 +14623,19 @@
 "provinceId": "39",
 "schedule": "L-S: 06:00-22:00; D: 08:00-22:00",
 "sign": "MOEVE"
+},
+"11699": {
+"address": "CALLE CARRETERA DE RONDA, 0",
+"ccaaId": "02",
+"lat": 41.244944,
+"locality": "FAYON",
+"lon": 0.332444,
+"municipality": "Fayón",
+"postalCode": "50795",
+"province": "ZARAGOZA",
+"provinceId": "50",
+"schedule": "L-D: 24H",
+"sign": "NO TIENE"
 },
 "11701": {
 "address": "CAMINO OLIVO GORDO, S/N",
@@ -34316,7 +34316,7 @@
 "postalCode": "22390",
 "province": "HUESCA",
 "provinceId": "22",
-"schedule": "L-D: 07:00-22:00",
+"schedule": "L-X: 07:00-22:00; J: 07:00-20:00; V-D: 07:00-22:00",
 "sign": "REPSOL"
 },
 "13500": {
@@ -102010,19 +102010,6 @@
 "schedule": "L-J: 08:00-13:00; V: 08:00-13:00 y 16:00-19:00; S: 09:00-13:00",
 "sign": "MAROIL"
 },
-"4822": {
-"address": "CALLE ARENAL, S/N",
-"ccaaId": "07",
-"lat": 38.946306,
-"locality": "SACERUELA",
-"lon": -4.608472,
-"municipality": "Saceruela",
-"postalCode": "13414",
-"province": "CIUDAD REAL",
-"provinceId": "13",
-"schedule": "L-D: 07:00-20:00",
-"sign": "REPSOL"
-},
 "4823": {
 "address": "CARRETERA NACIONAL 420 KM. 292,700",
 "ccaaId": "07",
@@ -122043,19 +122030,6 @@
 "schedule": "L-D: 06:00-22:00",
 "sign": "BP JODAR"
 },
-"6703": {
-"address": "CARRETERA N-321 KM. 60,3",
-"ccaaId": "01",
-"lat": 37.784361,
-"locality": "JAEN",
-"lon": -3.826611,
-"municipality": "Jaén",
-"postalCode": "23001",
-"province": "JAÉN",
-"provinceId": "23",
-"schedule": "L-S: 06:30-22:00; D: 07:30-22:00",
-"sign": "REPSOL"
-},
 "6705": {
 "address": "CARRETERA VELEZ BLANCO KM. 26",
 "ccaaId": "01",
@@ -125020,19 +124994,6 @@
 "schedule": "L-D: 24H",
 "sign": "REPSOL"
 },
-"6967": {
-"address": "PLAZA VICTORIA, S/N",
-"ccaaId": "01",
-"lat": 36.526639,
-"locality": "CADIZ",
-"lon": -6.289389,
-"municipality": "Cádiz",
-"postalCode": "11006",
-"province": "CÁDIZ",
-"provinceId": "11",
-"schedule": "L-V: 07:30-15:00 y 17:00-21:00; S: 09:00-14:00",
-"sign": "REPSOL"
-},
 "6969": {
 "address": "CR N-323, 11,9",
 "ccaaId": "01",
@@ -127762,6 +127723,19 @@
 "provinceId": "29",
 "schedule": "L-D: 24H",
 "sign": "REPSOL"
+},
+"7233": {
+"address": "CARRETERA A-405 KM. 0",
+"ccaaId": "01",
+"lat": 36.520083,
+"locality": "GAUCIN",
+"lon": -5.325472,
+"municipality": "Gaucín",
+"postalCode": "29480",
+"province": "MÁLAGA",
+"provinceId": "29",
+"schedule": "L-D: 07:00-22:00",
+"sign": "AGLA"
 },
 "7234": {
 "address": "CALLE DOCTOR LAUREANO CASQUERO  EN  VELEZ-MALAGA, S/N",
