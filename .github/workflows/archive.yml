@@ -8,7 +8,9 @@ name: archive
 # today's prices from the geoportal, three times a day so the last run of the day
 # wins; a day the geoportal does not answer is a warning, not a failure. Any day
 # of the last week still missing, or stored from the geoportal, is replaced by the
-# official history once a run reaches the Ministry.
+# official history once a run reaches the Ministry: in practice the container on the
+# owner's NAS, in Spain (tools/nas/), every 3 hours. This job is what keeps the
+# branch and the app's fallback moving when the NAS is off.
 
 on:
   schedule:

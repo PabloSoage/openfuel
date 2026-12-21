@@ -7,7 +7,7 @@ today's prices, a per-litre breakdown into VAT, hydrocarbon excise and the rest,
 loyalty discounts published for each station applied to the price, and the price
 history of the last days. Offline-first, no keys, no accounts, no trackers.
 
-> **Status:** Beta v0.2.0. Releases: [GitHub](https://github.com/PabloSoage/openfuel/releases).
+> **Status:** Beta v0.2.4. Releases: [GitHub](https://github.com/PabloSoage/openfuel/releases).
 
 ## Screenshots
 
@@ -82,14 +82,17 @@ onwards is not marked as confirmed yet
 - **Updates** — Settings shows when GitHub has a newer release, with its notes, and downloads
   and installs the APK for your phone. Checked when the app starts; can be turned off.
 - **Web version** at [pablosoage.github.io/openfuel](https://pablosoage.github.io/openfuel/),
-  no install, with the same features. Its discount plans come from a weekly job (below);
-  until that job completes a national run, the web has plans for only a few stations.
+  no install, with the same features. Its discount plans come from a job that runs every
+  3 hours (below).
+- **When the Ministry does not answer**, the app and the web show the project's own copy
+  of the latest prices (the `archive` branch) and say so in the status line.
 
 ## Where the data comes from
 
 | Data | Source |
 |---|---|
-| Stations, prices, history | [Ministerio para la Transición Ecológica y el Reto Demográfico](https://sede.minetur.gob.es/es-ES/datosabiertos/catalogo/precios-carburantes), `ServiciosRESTCarburantes` open-data service |
+| Stations, prices, history | [Ministerio para la Transición Ecológica y el Reto Demográfico](https://sede.minetur.gob.es/es-ES/datosabiertos/catalogo/precios-carburantes), `ServiciosRestCarburantes` open-data service at `energia.serviciosmin.gob.es` |
+| Fallback prices | This repository's `archive` branch (`stations.json`, `latest.json`), when the Ministry does not answer |
 | Brand logos, discount plans | The backend of [geoportalgasolineras.es](https://geoportalgasolineras.es). Optional: when it fails the app says so and keeps what it had |
 | Logos the geoportal lacks | [Wikimedia Commons](https://commons.wikimedia.org), listed in [`brands.json`](core/src/main/resources/brands.json). Ten are public domain; the [Ballenoil](https://commons.wikimedia.org/wiki/File:Logo_Ballenoil.svg) and [Petroprix](https://commons.wikimedia.org/wiki/File:Logo_Petroprix.svg) logos are by Autopistero20502020, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), credited in the app and the web |
 | Additive claims | Each brand's own website, linked per product |
@@ -99,7 +102,7 @@ onwards is not marked as confirmed yet
 | Map | © OpenStreetMap contributors, tiles by [OpenFreeMap](https://openfreemap.org), rendered with [MapLibre](https://maplibre.org) |
 
 No logo is stored in the source tree. The app fetches them at runtime and keeps them on
-the device; for the web, which the geoportal does not serve, a weekly job caches them
+the device; for the web, which the geoportal does not serve, a scheduled job caches them
 with the discount plans on the `enrichment` branch.
 
 The official data has its own mistakes: on 2026-09-23 three stations came at 0,0 and one
@@ -123,7 +126,8 @@ core/     Kotlin/JVM, no Android: API parsing, brand normalisation, tax schedule
           breakdown, discounts, distances, comparisons. All the unit tests live here.
 android/  Compose + Material 3, Room (offline-first: the UI only reads the database),
           DataStore, MapLibre Native.
-tools/    Resource checker; daily price archive; weekly plans-and-logos enrichment.
+tools/    Resource checker; daily price archive (and its container for a machine in
+          Spain, tools/nas/); plans-and-logos enrichment.
 web/      Browser version (no build step): the same data files, logic ported to core.js.
 ```
 
@@ -131,9 +135,12 @@ web/      Browser version (no build step): the same data files, logic ported to 
 
 | Workflow | What | Where |
 |---|---|---|
-| `archive` | Daily compact snapshot of every station's prices, so long-term history does not depend on how far back the official service goes | `archive` branch |
-| `enrich` | Weekly discount plans and one logo per brand, for the web. Brands with no plan at any station in the last full run are only sampled (15 stations), and asked in full again if the sample finds one | `enrichment` branch |
+| `archive` | Compact snapshot of every station's prices, three times a day, so long-term history does not depend on how far back the official service goes. The Ministry does not answer GitHub's runners, so this job stores today's prices from the geoportal (marked as such); a container on a machine in Spain ([`tools/nas/`](tools/nas/)) replaces them with the official history of each closed day. Either one alone keeps the branch moving | `archive` branch |
+| `enrich` | Discount plans and one logo per brand, for the web: a batch of 2,500 stations every 3 hours, least recently asked first. Brands with no plan at any station are only sampled (15 stations) | `enrichment` branch |
 | `pages` | Publishes `web/` with the data files and the enrichment under `data/` | GitHub Pages |
+
+A source that does not answer (the geoportal, now and then) is a warning in the run, not a
+failure: nothing is lost that the next run cannot fetch.
 
 ## License
 
