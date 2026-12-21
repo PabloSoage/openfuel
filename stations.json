@@ -23815,6 +23815,19 @@
 "schedule": "L-D: 07:00-23:00",
 "sign": "REPSOL"
 },
+"12574": {
+"address": "CARRETERA MA-15 KM. 44,5",
+"ccaaId": "04",
+"lat": 39.573556,
+"locality": "MANACOR",
+"lon": 3.159556,
+"municipality": "Manacor",
+"postalCode": "07500",
+"province": "BALEARS (ILLES)",
+"provinceId": "07",
+"schedule": "L-V: 07:00-19:00; S: 07:00-18:00",
+"sign": "REPSOL BUTANO"
+},
 "12576": {
 "address": "CARRETERA A-311 KM. 35,000",
 "ccaaId": "01",
@@ -51388,6 +51401,19 @@
 "schedule": "L-D: 24H",
 "sign": "PLENERGY"
 },
+"15146": {
+"address": "CALLE PRAT DE LA RIBA, S/N",
+"ccaaId": "09",
+"lat": 41.580611,
+"locality": "IGUALADA",
+"lon": 1.608361,
+"municipality": "Igualada",
+"postalCode": "08700",
+"province": "BARCELONA",
+"provinceId": "08",
+"schedule": "L-D: 24H",
+"sign": "JUST FUEL"
+},
 "15147": {
 "address": "AVENIDA JOAN CARLES I REI, 2",
 "ccaaId": "10",
@@ -67794,6 +67820,19 @@
 "schedule": "L-D: 24H",
 "sign": "PLENERGY"
 },
+"16583": {
+"address": "CALLE DIEGO VEGA SARMIENTO, 62",
+"ccaaId": "05",
+"lat": 28.093056,
+"locality": "PALMAS DE GRAN CANARIA (LAS)",
+"lon": -15.443889,
+"municipality": "Palmas de Gran Canaria (Las)",
+"postalCode": "35014",
+"province": "PALMAS (LAS)",
+"provinceId": "35",
+"schedule": "L-D: 24H",
+"sign": "GM OIL LAS PALMAS"
+},
 "1659": {
 "address": "POLIGONO POL. IND. CASA NOVA DEL BAIX, 8,",
 "ccaaId": "09",
@@ -78102,19 +78141,6 @@
 "provinceId": "07",
 "schedule": "L-D: 06:00-21:00",
 "sign": "CEPSA"
-},
-"2622": {
-"address": "CARRETERA C-733 KM. 19,700",
-"ccaaId": "04",
-"lat": 39.070278,
-"locality": "SANT JOAN DE LABRITJA",
-"lon": 1.496222,
-"municipality": "Sant Joan de Labritja",
-"postalCode": "07810",
-"province": "BALEARS (ILLES)",
-"provinceId": "07",
-"schedule": "L-S: 07:00-21:00; D: 08:00-21:00",
-"sign": "REPSOL"
 },
 "2623": {
 "address": "AVENIDA DOCTOR FLEMING, S/N",
@@ -109495,7 +109521,7 @@
 "postalCode": "05540",
 "province": "ÁVILA",
 "provinceId": "05",
-"schedule": "L-V: 07:30-21:00; S-D: 08:00-21:00",
+"schedule": "S-D: 08:00-21:00",
 "sign": "REPSOL"
 },
 "5532": {
@@ -111876,6 +111902,19 @@
 "provinceId": "18",
 "schedule": "L-D: 07:00-22:00",
 "sign": "REPSOL"
+},
+"5759": {
+"address": "CR CO-313, 1 (CO-313 km 1,1)",
+"ccaaId": "01",
+"lat": 38.480778,
+"locality": "TORRECAMPO",
+"lon": -4.671833,
+"municipality": "Torrecampo",
+"postalCode": "14410",
+"province": "CÓRDOBA",
+"provinceId": "14",
+"schedule": "L-D: 07:00-22:00",
+"sign": "CAMPSA"
 },
 "576": {
 "address": "AVENIDA LUGO (DE), 99",
@@ -119846,19 +119885,6 @@
 "schedule": "L-V: 06:00-20:00; S: 07:00-14:00",
 "sign": "CEPSA"
 },
-"6502": {
-"address": "CARRETERA COMARCAL 527 KM. 29",
-"ccaaId": "01",
-"lat": 37.948722,
-"locality": "LOPERA",
-"lon": -4.219722,
-"municipality": "Lopera",
-"postalCode": "23780",
-"province": "JAÉN",
-"provinceId": "23",
-"schedule": "L-D: 06:00-22:00",
-"sign": "E.S. LA LOPERANA"
-},
 "6503": {
 "address": "AUTOVIA A-4 KM. 259",
 "ccaaId": "01",
@@ -120597,7 +120623,7 @@
 "postalCode": "18013",
 "province": "GRANADA",
 "provinceId": "18",
-"schedule": "L-V: 07:00-22:00; D: 09:00-14:00",
+"schedule": "L-D: 06:00-22:00",
 "sign": "CEPSA"
 },
 "657": {

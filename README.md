@@ -8,3 +8,9 @@ the `main` branch; this branch holds data only.
 - `prices/YYYY/MM/YYYY-MM-DD.json.gz` — `{"date", "published", "fuels": {FUEL: {IDEESS: price}}}`
   with prices in €/litre and fuel names as in `core/.../model/Fuel.kt`.
 - `stations.json` — station metadata, rewritten only when it changes (see git history).
+- `latest.json` — the newest day of `prices/`, uncompressed; the app and the web fall back
+  to it when the Ministry does not answer them.
+
+When the Ministry does not answer the job, a day holds the prices that
+geoportalgasolineras.es showed at the time of the run, marked `"source": "geoportal"`;
+the official history replaces it once the Ministry answers again within a week.
