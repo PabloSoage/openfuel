@@ -1832,6 +1832,19 @@
 "schedule": "L-D: 24H",
 "sign": "CEPSA"
 },
+"10214": {
+"address": "CARRETERA GENERAL DE PALO BLANCO Nº 77 KM. 1",
+"ccaaId": "05",
+"lat": 28.372556,
+"locality": "REALEJOS (LOS)",
+"lon": -16.575,
+"municipality": "Realejos (Los)",
+"postalCode": "38410",
+"province": "SANTA CRUZ DE TENERIFE",
+"provinceId": "38",
+"schedule": "L-D: 07:00-22:00",
+"sign": "CEPSA"
+},
 "10215": {
 "address": "CARRETERA A-333 KM. 6",
 "ccaaId": "01",
@@ -1868,7 +1881,7 @@
 "postalCode": "27260",
 "province": "LUGO",
 "provinceId": "27",
-"schedule": "L-S: 07:00-23:00; D: 08:00-23:00",
+"schedule": "L-X: 07:00-23:00; J: 07:00-21:00; V: 09:30-23:00; D: 08:00-23:00",
 "sign": "REPSOL"
 },
 "10218": {
@@ -6668,6 +6681,19 @@
 "schedule": "L-D: 06:00-22:00",
 "sign": "REPSOL"
 },
+"10866": {
+"address": "AVENIDA DEL EJERCITO, 2",
+"ccaaId": "09",
+"lat": 41.607889,
+"locality": "LLEIDA",
+"lon": 0.616111,
+"municipality": "Lleida",
+"postalCode": "25194",
+"province": "LLEIDA",
+"provinceId": "25",
+"schedule": "L-D: 06:00-22:00",
+"sign": "REPSOL"
+},
 "10867": {
 "address": "CALLE CERDANYA ESQ RONDA NORTE, SN",
 "ccaaId": "09",
@@ -9434,7 +9460,7 @@
 "postalCode": "03509",
 "province": "ALICANTE",
 "provinceId": "03",
-"schedule": "L-D: 06:00-22:00",
+"schedule": "L-X: 06:00-22:00; J: 06:00-21:00; V: 07:00-22:00; S-D: 06:00-22:00",
 "sign": "REPSOL"
 },
 "11127": {
@@ -13191,7 +13217,7 @@
 "postalCode": "03420",
 "province": "ALICANTE",
 "provinceId": "03",
-"schedule": "L-D: 06:00-22:00",
+"schedule": "L-X: 06:00-22:00; J: 06:00-21:00; V: 08:00-22:00; S-D: 06:00-22:00",
 "sign": "REPSOL"
 },
 "11546": {
@@ -15843,7 +15869,7 @@
 "postalCode": "25001",
 "province": "LLEIDA",
 "provinceId": "25",
-"schedule": "L-D: 06:00-22:00",
+"schedule": "L-D: 07:00-22:00",
 "sign": "REPSOL"
 },
 "11824": {
@@ -20757,7 +20783,7 @@
 "postalCode": "03009",
 "province": "ALICANTE",
 "provinceId": "03",
-"schedule": "L-D: 06:00-22:00",
+"schedule": "L-X: 06:00-22:00; J: 06:00-20:00; V: 08:00-22:00; S-D: 06:00-22:00",
 "sign": "REPSOL"
 },
 "12284": {
@@ -29118,19 +29144,6 @@
 "provinceId": "41",
 "schedule": "L-D: 24H",
 "sign": "MERCAOIL ENERGY"
-},
-"13025": {
-"address": "CARRETERA N-135 KM. 41",
-"ccaaId": "15",
-"lat": 42.977861,
-"locality": "AURIZBERRI / ESPINAL",
-"lon": -1.364,
-"municipality": "Erro",
-"postalCode": "31694",
-"province": "NAVARRA",
-"provinceId": "31",
-"schedule": "L-D: 24H",
-"sign": "LOW COST FUEL OIL"
 },
 "13026": {
 "address": "CALLE SOL (LA ESTRELLA), 4",
@@ -44963,7 +44976,7 @@
 "postalCode": "03110",
 "province": "ALICANTE",
 "provinceId": "03",
-"schedule": "L-D: 06:00-22:00",
+"schedule": "L-X: 06:00-22:00; J: 06:00-21:00; V: 07:30-22:00; S-D: 06:00-22:00",
 "sign": "REPSOL"
 },
 "14576": {
@@ -53311,6 +53324,19 @@
 "provinceId": "50",
 "schedule": "L-V: 07:00-21:00",
 "sign": "SASO DE MIRA S.L."
+},
+"15323": {
+"address": "AVENIDA GREGORIO PRIETO, 43",
+"ccaaId": "07",
+"lat": 38.766944,
+"locality": "VALDEPEÑAS",
+"lon": -3.387861,
+"municipality": "Valdepeñas",
+"postalCode": "13300",
+"province": "CIUDAD REAL",
+"provinceId": "13",
+"schedule": "L-D: 24H",
+"sign": "PLENERGY"
 },
 "15324": {
 "address": "CARRERA TOCON KM 1, 1",
@@ -67872,6 +67898,45 @@
 "schedule": "L-D: 24H",
 "sign": "GM OIL LAS PALMAS"
 },
+"16585": {
+"address": "POLIGONO POLÍGONO INDUSTRIAL DE BOCABARRANCO, S/N",
+"ccaaId": "05",
+"lat": 28.022972,
+"locality": "GARITA (LA)",
+"lon": -15.388,
+"municipality": "Telde",
+"postalCode": "35212",
+"province": "PALMAS (LAS)",
+"provinceId": "35",
+"schedule": "L-D: 24H",
+"sign": "PLENERGY"
+},
+"16587": {
+"address": "CARRER DE COLOM, 369",
+"ccaaId": "09",
+"lat": 41.550889,
+"locality": "TERRASSA",
+"lon": 2.02675,
+"municipality": "Terrassa",
+"postalCode": "08223",
+"province": "BARCELONA",
+"provinceId": "08",
+"schedule": "L-D: 24H",
+"sign": "PLENERGY"
+},
+"16588": {
+"address": "URBANITZACION URBANIZACIÓN TORREBLANCA GARRAPINILLOS, 160, 160",
+"ccaaId": "02",
+"lat": 41.700556,
+"locality": "GARRAPINILLOS",
+"lon": -0.999056,
+"municipality": "Zaragoza",
+"postalCode": "50190",
+"province": "ZARAGOZA",
+"provinceId": "50",
+"schedule": "L-D: 24H",
+"sign": "PLENERGY"
+},
 "1659": {
 "address": "POLIGONO POL. IND. CASA NOVA DEL BAIX, 8,",
 "ccaaId": "09",
@@ -76349,11 +76414,11 @@
 "sign": "ONDINA DEL SEGRE"
 },
 "2466": {
-"address": "CALLE GUILLEM DE MUNTANYANS, 208",
+"address": "CALLE AVINGUDA DE SANTA EULÀLIA, 39",
 "ccaaId": "09",
-"lat": 41.553361,
+"lat": 41.549806,
 "locality": "TERRASSA",
-"lon": 2.011833,
+"lon": 2.012194,
 "municipality": "Terrassa",
 "postalCode": "08223",
 "province": "BARCELONA",
@@ -77270,19 +77335,6 @@
 "provinceId": "17",
 "schedule": "L-D: 06:00-22:00",
 "sign": "BP SANTA ANA"
-},
-"2546": {
-"address": "CARRER CODINA, 1",
-"ccaaId": "09",
-"lat": 41.966806,
-"locality": "CELLERA DE TER (LA)",
-"lon": 2.62525,
-"municipality": "Cellera de Ter (La)",
-"postalCode": "17165",
-"province": "GIRONA",
-"provinceId": "17",
-"schedule": "L-S: 06:00-22:00; D: 07:00-14:00",
-"sign": "REPSOL"
 },
 "2547": {
 "address": "PASEO FONT DEL CIRERER, 43",
@@ -86810,7 +86862,7 @@
 "postalCode": "03450",
 "province": "ALICANTE",
 "provinceId": "03",
-"schedule": "L-D: 06:00-22:00",
+"schedule": "L-X: 06:00-22:00; J: 06:00-21:00; V: 08:00-22:00; S-D: 06:00-22:00",
 "sign": "REPSOL"
 },
 "3406": {
@@ -87343,7 +87395,7 @@
 "postalCode": "03410",
 "province": "ALICANTE",
 "provinceId": "03",
-"schedule": "L-V: 07:00-21:30; S: 07:00-15:30",
+"schedule": "L-X: 07:00-21:30; J: 07:00-21:00; S: 07:00-15:30",
 "sign": "REPSOL"
 },
 "3459": {
@@ -87525,7 +87577,7 @@
 "postalCode": "03820",
 "province": "ALICANTE",
 "provinceId": "03",
-"schedule": "L-D: 06:00-22:00",
+"schedule": "L-X: 06:00-22:00; J: 06:00-20:30; V: 08:00-22:00; S-D: 06:00-22:00",
 "sign": "REPSOL"
 },
 "3477": {
@@ -88695,7 +88747,7 @@
 "postalCode": "03800",
 "province": "ALICANTE",
 "provinceId": "03",
-"schedule": "L-D: 06:00-22:00",
+"schedule": "L-X: 06:00-22:00; J: 06:00-21:00; V: 08:00-22:00; S-D: 06:00-22:00",
 "sign": "PETRONOR"
 },
 "3587": {
@@ -88747,7 +88799,7 @@
 "postalCode": "03400",
 "province": "ALICANTE",
 "provinceId": "03",
-"schedule": "L-D: 06:00-22:00",
+"schedule": "L-X: 06:00-22:00; J: 06:00-21:00; V: 08:00-22:00; S-D: 06:00-22:00",
 "sign": "REPSOL"
 },
 "3591": {
@@ -88760,7 +88812,7 @@
 "postalCode": "03400",
 "province": "ALICANTE",
 "provinceId": "03",
-"schedule": "L-D: 06:00-22:00",
+"schedule": "L-X: 06:00-22:00; J: 06:00-20:30; V: 08:00-22:00; S-D: 06:00-22:00",
 "sign": "REPSOL"
 },
 "3592": {
@@ -88773,7 +88825,7 @@
 "postalCode": "03400",
 "province": "ALICANTE",
 "provinceId": "03",
-"schedule": "L-V: 07:00-23:59; S: 07:00-22:00; D: 07:00-23:59",
+"schedule": "L-X: 07:00-23:59; J: 07:00-20:30; V: 08:00-23:59; S: 07:00-22:00; D: 07:00-23:59",
 "sign": "REPSOL"
 },
 "3593": {
@@ -89267,7 +89319,7 @@
 "postalCode": "03400",
 "province": "ALICANTE",
 "provinceId": "03",
-"schedule": "L-D: 06:00-22:00",
+"schedule": "L-X: 06:00-22:00; J: 06:00-20:30; V: 09:00-22:00; S-D: 06:00-22:00",
 "sign": "BP"
 },
 "3641": {
@@ -89332,7 +89384,7 @@
 "postalCode": "03820",
 "province": "ALICANTE",
 "provinceId": "03",
-"schedule": "L-D: 06:00-22:00",
+"schedule": "L-X: 06:00-22:00; J: 06:00-21:00; V: 08:00-22:00; S-D: 06:00-22:00",
 "sign": "REPSOL"
 },
 "3648": {
@@ -89631,7 +89683,7 @@
 "postalCode": "03420",
 "province": "ALICANTE",
 "provinceId": "03",
-"schedule": "L-D: 06:00-22:00",
+"schedule": "L-X: 06:00-22:00; J: 06:00-21:00; V: 08:00-22:00",
 "sign": "REPSOL"
 },
 "3676": {
@@ -89748,7 +89800,7 @@
 "postalCode": "03698",
 "province": "ALICANTE",
 "provinceId": "03",
-"schedule": "L-D: 06:00-22:00",
+"schedule": "L-X: 06:00-22:00; J: 06:00-21:00; V: 08:00-22:00; S-D: 06:00-22:00",
 "sign": "REPSOL"
 },
 "3684": {
@@ -89787,7 +89839,7 @@
 "postalCode": "03400",
 "province": "ALICANTE",
 "provinceId": "03",
-"schedule": "L-D: 06:00-22:00",
+"schedule": "L-X: 06:00-22:00; J: 06:00-20:30; V: 08:00-22:00; S-D: 06:00-22:00",
 "sign": "REPSOL"
 },
 "3688": {
@@ -89839,7 +89891,7 @@
 "postalCode": "03290",
 "province": "ALICANTE",
 "provinceId": "03",
-"schedule": "L-D: 06:00-22:00",
+"schedule": "L-X: 06:00-22:00; J: 06:00-20:30; V: 08:00-22:00; S-D: 06:00-22:00",
 "sign": "REPSOL"
 },
 "3692": {
@@ -89917,7 +89969,7 @@
 "postalCode": "03630",
 "province": "ALICANTE",
 "provinceId": "03",
-"schedule": "L-D: 06:00-22:00",
+"schedule": "L-X: 06:00-22:00; J: 06:00-21:00; V: 07:00-22:00; S-D: 06:00-22:00",
 "sign": "REPSOL"
 },
 "37": {
@@ -92413,7 +92465,7 @@
 "postalCode": "46823",
 "province": "VALENCIA / VALÈNCIA",
 "provinceId": "46",
-"schedule": "L-J: 06:00-21:00; V-S: 06:00-22:00; D: 06:00-21:00",
+"schedule": "L-J: 06:00-21:00; V: 17:00-21:00; S: 06:00-22:00; D: 06:00-21:00",
 "sign": "ROS"
 },
 "3937": {
@@ -93765,7 +93817,7 @@
 "postalCode": "46727",
 "province": "VALENCIA / VALÈNCIA",
 "provinceId": "46",
-"schedule": "L-D: 06:00-22:00",
+"schedule": "L-X: 06:00-22:00; J: 06:00-20:30; V: 08:00-22:00; S-D: 06:00-22:00",
 "sign": "BP"
 },
 "4069": {
@@ -99238,7 +99290,7 @@
 "postalCode": "28905",
 "province": "MADRID",
 "provinceId": "28",
-"schedule": "L-V: 06:00-23:00; S-D: 07:00-23:00",
+"schedule": "L-X: 06:00-23:00; J: 07:00-20:00; V: 10:00-20:00; S-D: 07:00-23:00",
 "sign": "REPSOL"
 },
 "4551": {
@@ -121887,6 +121939,19 @@
 "schedule": "L-D: 07:00-22:00",
 "sign": "REPSOL GARRIMARTI"
 },
+"6685": {
+"address": "CALLE CAMINO REAL, SN",
+"ccaaId": "01",
+"lat": 37.707972,
+"locality": "MARIA",
+"lon": -2.168333,
+"municipality": "María",
+"postalCode": "04838",
+"province": "ALMERÍA",
+"provinceId": "04",
+"schedule": "L: 07:00-22:00",
+"sign": "REPSOL"
+},
 "6686": {
 "address": "CALLE ESTEPA, 1",
 "ccaaId": "01",
@@ -127344,7 +127409,7 @@
 "postalCode": "29640",
 "province": "MÁLAGA",
 "provinceId": "29",
-"schedule": "L-D: 06:30-22:30",
+"schedule": "J: 08:00-16:30; V: 09:00-16:30",
 "sign": "CEPSA"
 },
 "7191": {
@@ -128048,19 +128113,6 @@
 "provinceId": "29",
 "schedule": "L-D: 24H",
 "sign": "BP MALAGA - CIUDAD JARDIN"
-},
-"7254": {
-"address": "AVENIDA DE ANDALUCIA, 32",
-"ccaaId": "01",
-"lat": 37.291389,
-"locality": "ESTEPA",
-"lon": -4.882472,
-"municipality": "Estepa",
-"postalCode": "41560",
-"province": "SEVILLA",
-"provinceId": "41",
-"schedule": "L-D: 06:00-22:00",
-"sign": "BP MISAN ESTEPA"
 },
 "7256": {
 "address": "AVENIDA MEXICO, SN",
@@ -146520,7 +146572,7 @@
 "province": "CÁDIZ",
 "provinceId": "11",
 "schedule": "L-D: 06:30-22:30",
-"sign": "PETRO GRADO"
+"sign": "PETROPUERTO SL"
 },
 "9485": {
 "address": "CALLE CUBA, SN",
