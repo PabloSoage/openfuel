@@ -1975,19 +1975,6 @@
 "schedule": "L-D: 06:00-22:00",
 "sign": "E.S MOLVIZAR, S.L"
 },
-"10238": {
-"address": "CALLE PABLO IGLESIAS, 65",
-"ccaaId": "09",
-"lat": 41.347611,
-"locality": "HOSPITALET DE LLOBREGAT (L')",
-"lon": 2.128917,
-"municipality": "Hospitalet de Llobregat (L')",
-"postalCode": "08908",
-"province": "BARCELONA",
-"provinceId": "08",
-"schedule": "L-D: 24H",
-"sign": "PORTUARIOS SERVICIOS"
-},
 "10239": {
 "address": "CARRERA CORELLA, 2",
 "ccaaId": "15",
@@ -4275,19 +4262,6 @@
 "provinceId": "03",
 "schedule": "L-S: 06:00-22:00; D: 07:00-15:00",
 "sign": "BP"
-},
-"10583": {
-"address": "CARRETERA PAMPLONA-IRUN KM. 17,3",
-"ccaaId": "15",
-"lat": 42.931806,
-"locality": "BURUTAIN",
-"lon": -1.608806,
-"municipality": "Anue",
-"postalCode": "31798",
-"province": "NAVARRA",
-"provinceId": "31",
-"schedule": "L-D: 24H",
-"sign": "MLC"
 },
 "10585": {
 "address": "CARRETERA ARCOS- ALGAR KM. 16,2",
@@ -25999,19 +25973,6 @@
 "schedule": "L-D: 24H",
 "sign": "BALLENOIL"
 },
-"12773": {
-"address": "CARRETERA PUEBLA DEL PRINCIPE KM. 1",
-"ccaaId": "07",
-"lat": 38.621444,
-"locality": "ALMEDINA",
-"lon": -2.955028,
-"municipality": "Almedina",
-"postalCode": "13328",
-"province": "CIUDAD REAL",
-"provinceId": "13",
-"schedule": "L-D: 24H",
-"sign": "E.S. SAN GREGORIO"
-},
 "12774": {
 "address": "AVENIDA ESTEBAN DE CABRERA, 8",
 "ccaaId": "01",
@@ -30276,19 +30237,6 @@
 "schedule": "L-D: 06:00-00:00",
 "sign": "AREA117"
 },
-"13137": {
-"address": "CARRETERA VILLANUEVA KM. 6",
-"ccaaId": "11",
-"lat": 38.732889,
-"locality": "CASTUERA",
-"lon": -5.549639,
-"municipality": "Castuera",
-"postalCode": "06420",
-"province": "BADAJOZ",
-"provinceId": "06",
-"schedule": "L-D: 24H",
-"sign": "FAST FUEL"
-},
 "13138": {
 "address": "AVENIDA ITALIA, 58",
 "ccaaId": "10",
@@ -30379,19 +30327,6 @@
 "provinceId": "28",
 "schedule": "L-D: 07:00-23:00",
 "sign": "CARREFOUR"
-},
-"13145": {
-"address": "CALLE AZUAGA, 2",
-"ccaaId": "09",
-"lat": 41.334667,
-"locality": "SANT BOI DE LLOBREGAT",
-"lon": 2.04825,
-"municipality": "Sant Boi de Llobregat",
-"postalCode": "08330",
-"province": "BARCELONA",
-"provinceId": "08",
-"schedule": "L-D: 24H",
-"sign": "ANEU OIL"
 },
 "13146": {
 "address": "CARRETERA C-31 KM. 327,000",
@@ -31081,19 +31016,6 @@
 "provinceId": "21",
 "schedule": "L-D: 24H",
 "sign": "SHELL"
-},
-"13205": {
-"address": "AUTOVIA NORDESTE KM. 112",
-"ccaaId": "07",
-"lat": 40.957194,
-"locality": "ALGORA",
-"lon": -2.664944,
-"municipality": "Algora",
-"postalCode": "19268",
-"province": "GUADALAJARA",
-"provinceId": "19",
-"schedule": "L-D: 24H",
-"sign": "CEPSA"
 },
 "13206": {
 "address": "CARRETERA CABEZARRUBIAS KM. 1",
@@ -32095,19 +32017,6 @@
 "provinceId": "45",
 "schedule": "L-D: 24H",
 "sign": "HENERGY"
-},
-"13294": {
-"address": "POLIGONO LLANOS DE ARMIJO, PARCELA, 4",
-"ccaaId": "01",
-"lat": 38.361472,
-"locality": "PUERTA DE SEGURA (LA)",
-"lon": -2.755833,
-"municipality": "Puerta de Segura (La)",
-"postalCode": "23360",
-"province": "JAÉN",
-"provinceId": "23",
-"schedule": "L-D: 06:00-23:59",
-"sign": "ENERGY CARBURANTES"
 },
 "13295": {
 "address": "CARRETERA NAL. 232 KM. 333",
@@ -34277,7 +34186,7 @@
 "postalCode": "22390",
 "province": "HUESCA",
 "provinceId": "22",
-"schedule": "L-X: 07:00-22:00; J: 07:00-20:00; V-D: 07:00-22:00",
+"schedule": "L-X: 07:00-22:00; J: 07:00-21:00; V-D: 07:00-22:00",
 "sign": "REPSOL"
 },
 "13500": {
@@ -38829,19 +38738,6 @@
 "provinceId": "30",
 "schedule": "L-D: 24H",
 "sign": "GASEXPRESS"
-},
-"13975": {
-"address": "CARRER VAREMA, 1",
-"ccaaId": "09",
-"lat": 41.853611,
-"locality": "CALONGE",
-"lon": 3.080361,
-"municipality": "Calonge",
-"postalCode": "17251",
-"province": "GIRONA",
-"provinceId": "17",
-"schedule": "L-D: 24H",
-"sign": "ANEU OIL"
 },
 "13976": {
 "address": "CARRETERA DE PEÑISCOLA A BENICARLO ESQ. CAMI LA VOLTA KM. S/N",
@@ -49230,6 +49126,19 @@
 "schedule": "L-D: 24H",
 "sign": "SEROIL ENERGY"
 },
+"14973": {
+"address": "AVENIDA CERRO DEL RUBAL, 1",
+"ccaaId": "13",
+"lat": 40.237583,
+"locality": "PARLA",
+"lon": -3.757778,
+"municipality": "Parla",
+"postalCode": "28980",
+"province": "MADRID",
+"provinceId": "28",
+"schedule": "L-D: 24H",
+"sign": "G.P.S. OIL"
+},
 "14974": {
 "address": "CALLE CERRADA-VO  EN  VILLAOBISPO-VO-, 2",
 "ccaaId": "08",
@@ -52882,19 +52791,6 @@
 "provinceId": "08",
 "schedule": "L-V: 06:00-21:00",
 "sign": "PARKING SERVICE CASTELLBISBAL, SA"
-},
-"15295": {
-"address": "AVENIDA ZAMORA, 6",
-"ccaaId": "08",
-"lat": 41.503778,
-"locality": "TORDESILLAS",
-"lon": -5.0095,
-"municipality": "Tordesillas",
-"postalCode": "47100",
-"province": "VALLADOLID",
-"provinceId": "47",
-"schedule": "L-D: 07:00-23:00",
-"sign": "SVG"
 },
 "15296": {
 "address": "CARRETERA NACIONAL IV KM. 217,5",
@@ -56678,19 +56574,6 @@
 "provinceId": "12",
 "schedule": "L-D: 24H",
 "sign": "HAM"
-},
-"15721": {
-"address": "POLIGONO IND CAMINO MORENTE, 1",
-"ccaaId": "01",
-"lat": 38.005889,
-"locality": "MONTORO",
-"lon": -4.381472,
-"municipality": "Montoro",
-"postalCode": "14600",
-"province": "CÓRDOBA",
-"provinceId": "14",
-"schedule": "L-D: 24H",
-"sign": "ENERGY CARBURANTES"
 },
 "15722": {
 "address": "CARRETERA ARGAMASILLA KM. 50",
@@ -60695,19 +60578,6 @@
 "provinceId": "25",
 "schedule": "L-J: 07:00-20:30; V: 07:00-21:30; S: 07:30-21:30; D: 08:00-21:00",
 "sign": "MOEVE"
-},
-"16040": {
-"address": "AVENIDA DE ANDALUCIA, 2",
-"ccaaId": "01",
-"lat": 37.645306,
-"locality": "VELEZ-RUBIO",
-"lon": -2.069528,
-"municipality": "Vélez-Rubio",
-"postalCode": "04820",
-"province": "ALMERÍA",
-"provinceId": "04",
-"schedule": "L-D: 24H",
-"sign": "LAS PEPAS"
 },
 "16042": {
 "address": "CALLE SIERRA DE LA DEMANDA, 2",
@@ -74086,19 +73956,6 @@
 "schedule": "L-D: 06:00-22:00",
 "sign": "PETRONOR"
 },
-"2286": {
-"address": "AVENIDA FRANCIA, SN",
-"ccaaId": "09",
-"lat": 42.427278,
-"locality": "PORTBOU",
-"lon": 3.158528,
-"municipality": "Portbou",
-"postalCode": "17497",
-"province": "GIRONA",
-"provinceId": "17",
-"schedule": "L-V: 08:00-14:00; S: 08:00-13:00",
-"sign": "CEPSA"
-},
 "2287": {
 "address": "CARRETERA N-II A KM. 480",
 "ccaaId": "09",
@@ -81717,19 +81574,6 @@
 "schedule": "L-V: 07:00-19:00; S-D: 08:00-16:00",
 "sign": "CEPSA"
 },
-"2954": {
-"address": "CARRETERA C-35 KM. 66,667",
-"ccaaId": "09",
-"lat": 41.732806,
-"locality": "SANT FELIU DE BUIXALLEU",
-"lon": 2.600389,
-"municipality": "Sant Feliu de Buixalleu",
-"postalCode": "17451",
-"province": "GIRONA",
-"provinceId": "17",
-"schedule": "L-V: 06:00-22:00",
-"sign": "CEPSA"
-},
 "2955": {
 "address": "CARRETERA BV-5122 KM. 5,1",
 "ccaaId": "09",
@@ -82106,19 +81950,6 @@
 "provinceId": "08",
 "schedule": "L-D: 06:00-22:00",
 "sign": "REPSOL"
-},
-"2998": {
-"address": "CAMI DE SANT CRIST, 63",
-"ccaaId": "09",
-"lat": 41.530028,
-"locality": "MATARO",
-"lon": 2.430139,
-"municipality": "Mataró",
-"postalCode": "08302",
-"province": "BARCELONA",
-"provinceId": "08",
-"schedule": "L-D: 24H",
-"sign": "Q8"
 },
 "2999": {
 "address": "CALLE JUAN RAMON JIMENEZ, 20",
@@ -89101,19 +88932,6 @@
 "schedule": "L-D: 06:00-22:00",
 "sign": "CEPSA"
 },
-"3645": {
-"address": "CARRETERA N-340 KM. 1031",
-"ccaaId": "10",
-"lat": 40.359972,
-"locality": "SANTA MAGDALENA DE PULPIS",
-"lon": 0.3035,
-"municipality": "Santa Magdalena de Pulpis",
-"postalCode": "12597",
-"province": "CASTELLÓN / CASTELLÓ",
-"provinceId": "12",
-"schedule": "L-V: 08:00-16:00; S-D: 08:00-17:00",
-"sign": "ES ZARAGOZA"
-},
 "3646": {
 "address": "CARRETERA SAGUNTO-BURGOS KM. 19,6",
 "ccaaId": "10",
@@ -94729,19 +94547,6 @@
 "provinceId": "30",
 "schedule": "L-D: 07:00-23:00",
 "sign": "REPSOL"
-},
-"4164": {
-"address": "CARRETERA MU-530 KM. 16,38",
-"ccaaId": "14",
-"lat": 38.071806,
-"locality": "YECHAR",
-"lon": -1.434389,
-"municipality": "Mula",
-"postalCode": "30193",
-"province": "MURCIA",
-"provinceId": "30",
-"schedule": "L-V: 06:00-21:30",
-"sign": "GALP"
 },
 "4166": {
 "address": "CL ANGEL BRUNA-RONDA NORTE, S.N.",
@@ -103193,19 +102998,6 @@
 "schedule": "L-D: 07:00-21:00",
 "sign": "FERNANDEZ BERMEJO"
 },
-"4940": {
-"address": "CTRA N-623  BURGOS-SANTANDER  KM 83,",
-"ccaaId": "08",
-"lat": 42.970556,
-"locality": "CILLERUELO DE BEZANA",
-"lon": -3.849417,
-"municipality": "Valle de Valdebezana",
-"postalCode": "09572",
-"province": "BURGOS",
-"provinceId": "09",
-"schedule": "L-D: 08:30-21:00",
-"sign": "AVIA"
-},
 "4941": {
 "address": "CARRETERA NACIONAL 630 KM. 261,200",
 "ccaaId": "08",
@@ -103400,19 +103192,6 @@
 "provinceId": "37",
 "schedule": "L-D: 24H",
 "sign": "SHELL"
-},
-"4959": {
-"address": "CARRETERA BU526 KM. 22",
-"ccaaId": "08",
-"lat": 43.04575,
-"locality": "VALLEJO",
-"lon": -3.68825,
-"municipality": "Merindad de Sotoscueva",
-"postalCode": "09568",
-"province": "BURGOS",
-"provinceId": "09",
-"schedule": "L-D: 24H",
-"sign": "AVIA"
 },
 "496": {
 "address": "CARRETERA 540, KM65 KM. 0",
@@ -103959,19 +103738,6 @@
 "provinceId": "24",
 "schedule": "L-D: 07:00-22:00",
 "sign": "GALP"
-},
-"5018": {
-"address": "CARRETERA N-110 KM. 327,600",
-"ccaaId": "08",
-"lat": 40.394611,
-"locality": "SANTA M DE LOS CABALLEROS",
-"lon": -5.439861,
-"municipality": "Santa María de los Caballeros",
-"postalCode": "05580",
-"province": "ÁVILA",
-"provinceId": "05",
-"schedule": "L-M: 07:00-22:30",
-"sign": "CEPSA"
 },
 "5019": {
 "address": "C-627 km 39,5",
@@ -105428,19 +105194,6 @@
 "provinceId": "16",
 "schedule": "L-D: 24H",
 "sign": "REPSOL"
-},
-"516": {
-"address": "CARRETERA COMARCAL 630 KM.",
-"ccaaId": "12",
-"lat": 43.030139,
-"locality": "CASTROVERDE",
-"lon": -7.326361,
-"municipality": "Castroverde",
-"postalCode": "27120",
-"province": "LUGO",
-"provinceId": "27",
-"schedule": "L-D: 07:00-22:00",
-"sign": "ESTACION DE SERVICIO LA FORTALEZA"
 },
 "5160": {
 "address": "CARRETERA N-320 KM. 181",
@@ -106923,19 +106676,6 @@
 "provinceId": "13",
 "schedule": "L-D: 06:00-22:00",
 "sign": "ES"
-},
-"5291": {
-"address": "CARRETERA NACIONAL 330 KM. 238",
-"ccaaId": "07",
-"lat": 39.902806,
-"locality": "LANDETE",
-"lon": -1.359611,
-"municipality": "Landete",
-"postalCode": "16330",
-"province": "CUENCA",
-"provinceId": "16",
-"schedule": "L-S: 07:30-21:00; D: 09:00-21:00",
-"sign": "INVERSIONES CASTELLANO CANTABRICA, S.L.U."
 },
 "5292": {
 "address": "AUTOVIA ANDALUCIA KM. 185",
@@ -119157,19 +118897,6 @@
 "schedule": "L-D: 24H",
 "sign": "ANDAMUR \"GUARROMAN\""
 },
-"6458": {
-"address": "CARRETERA A-6050 KM. 29",
-"ccaaId": "01",
-"lat": 37.600556,
-"locality": "VALDEPEÑAS DE JAEN",
-"lon": -3.812056,
-"municipality": "Valdepeñas de Jaén",
-"postalCode": "23150",
-"province": "JAÉN",
-"provinceId": "23",
-"schedule": "L-D: 07:00-22:00",
-"sign": "ESTACION DE SERVICIO ORTEGA"
-},
 "6459": {
 "address": "AUTOVIA DE ANDALUCIA km 259,1",
 "ccaaId": "01",
@@ -122770,6 +122497,19 @@
 "provinceId": "14",
 "schedule": "L-S: 08:00-20:00",
 "sign": "CAMPSA"
+},
+"6797": {
+"address": "PLAZA DIPUTACION, S/N",
+"ccaaId": "01",
+"lat": 37.474333,
+"locality": "CABRA",
+"lon": -4.440389,
+"municipality": "Cabra",
+"postalCode": "14940",
+"province": "CÓRDOBA",
+"provinceId": "14",
+"schedule": "L-S: 07:30-21:30",
+"sign": "MOEVE"
 },
 "6799": {
 "address": "AVENIDA ANDALUCIA, 2",
@@ -128268,19 +128008,6 @@
 "province": "SEVILLA",
 "provinceId": "41",
 "schedule": "L-D: 24H",
-"sign": "CEPSA"
-},
-"7298": {
-"address": "CARRETERA AUTONOMICA 364 KM. 41",
-"ccaaId": "01",
-"lat": 37.285056,
-"locality": "MARCHENA",
-"lon": -5.441778,
-"municipality": "Marchena",
-"postalCode": "41620",
-"province": "SEVILLA",
-"provinceId": "41",
-"schedule": "L-V: 07:00-15:00",
 "sign": "CEPSA"
 },
 "7299": {
@@ -135979,6 +135706,19 @@
 "schedule": "L-D: 24H",
 "sign": "SHELL"
 },
+"8053": {
+"address": "CARRETERA ANDUJAR-LUCENA KM. 103,9",
+"ccaaId": "01",
+"lat": 37.481333,
+"locality": "CABRA",
+"lon": -4.438,
+"municipality": "Cabra",
+"postalCode": "14940",
+"province": "CÓRDOBA",
+"provinceId": "14",
+"schedule": "L-D: 07:00-22:00",
+"sign": "MOEVE"
+},
 "8057": {
 "address": "CARRETERA AEROPUERTO KM. 3700",
 "ccaaId": "01",
@@ -141841,19 +141581,6 @@
 "provinceId": "30",
 "schedule": "L-S: 06:00-21:30; D: 07:00-14:30",
 "sign": "M"
-},
-"8962": {
-"address": "N-1 km 87",
-"ccaaId": "13",
-"lat": 41.097111,
-"locality": "HORCAJO DE LA SIERRA",
-"lon": -3.594139,
-"municipality": "Horcajo de la Sierra",
-"postalCode": "28755",
-"province": "MADRID",
-"provinceId": "28",
-"schedule": "L-M: 24H; J-D: 24H",
-"sign": "Q8"
 },
 "8964": {
 "address": "N-211 km 330.78",
