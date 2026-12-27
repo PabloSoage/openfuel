@@ -4263,6 +4263,19 @@
 "schedule": "L-S: 06:00-22:00; D: 07:00-15:00",
 "sign": "BP"
 },
+"10583": {
+"address": "CARRETERA PAMPLONA-IRUN KM. 17,3",
+"ccaaId": "15",
+"lat": 42.931806,
+"locality": "BURUTAIN",
+"lon": -1.608806,
+"municipality": "Anue",
+"postalCode": "31798",
+"province": "NAVARRA",
+"provinceId": "31",
+"schedule": "L-D: 24H",
+"sign": "MLC"
+},
 "10585": {
 "address": "CARRETERA ARCOS- ALGAR KM. 16,2",
 "ccaaId": "01",
@@ -49126,19 +49139,6 @@
 "schedule": "L-D: 24H",
 "sign": "SEROIL ENERGY"
 },
-"14973": {
-"address": "AVENIDA CERRO DEL RUBAL, 1",
-"ccaaId": "13",
-"lat": 40.237583,
-"locality": "PARLA",
-"lon": -3.757778,
-"municipality": "Parla",
-"postalCode": "28980",
-"province": "MADRID",
-"provinceId": "28",
-"schedule": "L-D: 24H",
-"sign": "G.P.S. OIL"
-},
 "14974": {
 "address": "CALLE CERRADA-VO  EN  VILLAOBISPO-VO-, 2",
 "ccaaId": "08",
@@ -81572,6 +81572,19 @@
 "province": "GIRONA",
 "provinceId": "17",
 "schedule": "L-V: 07:00-19:00; S-D: 08:00-16:00",
+"sign": "CEPSA"
+},
+"2954": {
+"address": "CARRETERA C-35 KM. 66,667",
+"ccaaId": "09",
+"lat": 41.732806,
+"locality": "SANT FELIU DE BUIXALLEU",
+"lon": 2.600389,
+"municipality": "Sant Feliu de Buixalleu",
+"postalCode": "17451",
+"province": "GIRONA",
+"provinceId": "17",
+"schedule": "L-V: 06:00-22:00",
 "sign": "CEPSA"
 },
 "2955": {
@@ -118897,6 +118910,19 @@
 "schedule": "L-D: 24H",
 "sign": "ANDAMUR \"GUARROMAN\""
 },
+"6458": {
+"address": "CARRETERA A-6050 KM. 29",
+"ccaaId": "01",
+"lat": 37.600556,
+"locality": "VALDEPEÑAS DE JAEN",
+"lon": -3.812056,
+"municipality": "Valdepeñas de Jaén",
+"postalCode": "23150",
+"province": "JAÉN",
+"provinceId": "23",
+"schedule": "L-D: 07:00-22:00",
+"sign": "ESTACION DE SERVICIO ORTEGA"
+},
 "6459": {
 "address": "AUTOVIA DE ANDALUCIA km 259,1",
 "ccaaId": "01",
@@ -128008,6 +128034,19 @@
 "province": "SEVILLA",
 "provinceId": "41",
 "schedule": "L-D: 24H",
+"sign": "CEPSA"
+},
+"7298": {
+"address": "CARRETERA AUTONOMICA 364 KM. 41",
+"ccaaId": "01",
+"lat": 37.285056,
+"locality": "MARCHENA",
+"lon": -5.441778,
+"municipality": "Marchena",
+"postalCode": "41620",
+"province": "SEVILLA",
+"provinceId": "41",
+"schedule": "L-V: 07:00-15:00",
 "sign": "CEPSA"
 },
 "7299": {
