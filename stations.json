@@ -4276,6 +4276,19 @@
 "schedule": "L-S: 06:00-22:00; D: 07:00-15:00",
 "sign": "BP"
 },
+"10583": {
+"address": "CARRETERA PAMPLONA-IRUN KM. 17,3",
+"ccaaId": "15",
+"lat": 42.931806,
+"locality": "BURUTAIN",
+"lon": -1.608806,
+"municipality": "Anue",
+"postalCode": "31798",
+"province": "NAVARRA",
+"provinceId": "31",
+"schedule": "L-D: 24H",
+"sign": "MLC"
+},
 "10585": {
 "address": "CARRETERA ARCOS- ALGAR KM. 16,2",
 "ccaaId": "01",
@@ -23632,6 +23645,19 @@
 "provinceId": "12",
 "schedule": "L-D: 24H",
 "sign": "L'AREA"
+},
+"12562": {
+"address": "PASEO ERMITA DEL SANTO, 80",
+"ccaaId": "13",
+"lat": 40.399583,
+"locality": "MADRID",
+"lon": -3.732944,
+"municipality": "Madrid",
+"postalCode": "28019",
+"province": "MADRID",
+"provinceId": "28",
+"schedule": "L-D: 07:00-22:00",
+"sign": "REPSOL BUTANO"
 },
 "12563": {
 "address": "CARRETERA N-320 KM. KM 43.100",
@@ -46760,6 +46786,19 @@
 "schedule": "L: 06:00-22:00",
 "sign": "CEPSA"
 },
+"14773": {
+"address": "CALLE ISAAC JIMENEZ, 3",
+"ccaaId": "13",
+"lat": 40.436528,
+"locality": "MADRID",
+"lon": -3.629889,
+"municipality": "Madrid",
+"postalCode": "28037",
+"province": "MADRID",
+"provinceId": "28",
+"schedule": "L-D: 24H",
+"sign": "MADRID WETAXI GLP"
+},
 "14774": {
 "address": "AVENIDA AVENIDA DE BALSICAS, 12",
 "ccaaId": "14",
@@ -63191,6 +63230,19 @@
 "provinceId": "32",
 "schedule": "L-D: 07:00-23:00",
 "sign": "CEPSA"
+},
+"16244": {
+"address": "AUTOVIA M40 KM. 7,4",
+"ccaaId": "13",
+"lat": 40.458194,
+"locality": "MADRID",
+"lon": -3.61625,
+"municipality": "Madrid",
+"postalCode": "28042",
+"province": "MADRID",
+"provinceId": "28",
+"schedule": "L: 00:00-23:59",
+"sign": "MOLGAS"
 },
 "16245": {
 "address": "AVINGUDA CASTELL VELL, S/N",
@@ -81533,6 +81585,19 @@
 "province": "GIRONA",
 "provinceId": "17",
 "schedule": "L-V: 07:00-19:00; S-D: 08:00-16:00",
+"sign": "CEPSA"
+},
+"2954": {
+"address": "CARRETERA C-35 KM. 66,667",
+"ccaaId": "09",
+"lat": 41.732806,
+"locality": "SANT FELIU DE BUIXALLEU",
+"lon": 2.600389,
+"municipality": "Sant Feliu de Buixalleu",
+"postalCode": "17451",
+"province": "GIRONA",
+"provinceId": "17",
+"schedule": "L-V: 06:00-22:00",
 "sign": "CEPSA"
 },
 "2955": {
@@ -108081,6 +108146,19 @@
 "schedule": "L-V: 06:00-22:00; S-D: 07:00-14:00",
 "sign": "REPSOL"
 },
+"5447": {
+"address": "CALLE REAL DE ABAJO, S/N",
+"ccaaId": "07",
+"lat": 39.574111,
+"locality": "YEBENES (LOS)",
+"lon": -3.867389,
+"municipality": "Yébenes (Los)",
+"postalCode": "45470",
+"province": "TOLEDO",
+"provinceId": "45",
+"schedule": "L-D: 07:00-21:00",
+"sign": "REPSOL"
+},
 "5448": {
 "address": "AVENIDA DE CASTILLA LA MANCHA 54 (TO-413 km 33)",
 "ccaaId": "07",
@@ -127919,6 +127997,19 @@
 "schedule": "L-D: 24H",
 "sign": "CEPSA"
 },
+"7298": {
+"address": "CARRETERA AUTONOMICA 364 KM. 41",
+"ccaaId": "01",
+"lat": 37.285056,
+"locality": "MARCHENA",
+"lon": -5.441778,
+"municipality": "Marchena",
+"postalCode": "41620",
+"province": "SEVILLA",
+"provinceId": "41",
+"schedule": "L-V: 07:00-15:00",
+"sign": "CEPSA"
+},
 "7299": {
 "address": "TRAVESÍA SAN IGNACIO, 37,3",
 "ccaaId": "01",
@@ -128595,6 +128686,19 @@
 "schedule": "L-D: 07:00-23:00",
 "sign": "REPSOL"
 },
+"7363": {
+"address": "CARRETERA A-394 KM. 18",
+"ccaaId": "01",
+"lat": 37.189139,
+"locality": "UTRERA",
+"lon": -5.765528,
+"municipality": "Utrera",
+"postalCode": "41710",
+"province": "SEVILLA",
+"provinceId": "41",
+"schedule": "L-D: 06:00-22:00",
+"sign": "PETRONOR"
+},
 "7364": {
 "address": "AVENIDA BLAS INFANTE, 41",
 "ccaaId": "01",
@@ -128697,6 +128801,19 @@
 "province": "SEVILLA",
 "provinceId": "41",
 "schedule": "L-S: 07:00-21:00",
+"sign": "REPSOL"
+},
+"7375": {
+"address": "CALLE COLON, 9",
+"ccaaId": "01",
+"lat": 37.080361,
+"locality": "CORONIL (EL)",
+"lon": -5.635361,
+"municipality": "Coronil (El)",
+"postalCode": "41760",
+"province": "SEVILLA",
+"provinceId": "41",
+"schedule": "L-S: 06:00-21:00; D: 06:00-14:00",
 "sign": "REPSOL"
 },
 "7377": {
@@ -147483,6 +147600,19 @@
 "provinceId": "33",
 "schedule": "L-S: 06:30-22:30; D: 07:30-22:30",
 "sign": "GALP"
+},
+"9703": {
+"address": "CAMINO PILON, 2",
+"ccaaId": "07",
+"lat": 39.963417,
+"locality": "CASAR DE TALAVERA (EL)",
+"lon": -4.91925,
+"municipality": "Talavera de la Reina",
+"postalCode": "45614",
+"province": "TOLEDO",
+"provinceId": "45",
+"schedule": "L-D: 06:00-23:00",
+"sign": "VALCARCE"
 },
 "9704": {
 "address": "CTRA. PALENCIA-ORENSE km 2,00",
