@@ -740,6 +740,19 @@
 "schedule": "L: 06:30-22:30",
 "sign": "MEROIL"
 },
+"10082": {
+"address": "CALLE SAN  ILDEFONSO, 1",
+"ccaaId": "07",
+"lat": 39.443528,
+"locality": "INIESTA",
+"lon": -1.75275,
+"municipality": "Iniesta",
+"postalCode": "16235",
+"province": "CUENCA",
+"provinceId": "16",
+"schedule": "L-D: 24H",
+"sign": "161100-09363"
+},
 "10083": {
 "address": "C/ TOMAS ROCA BOSH, S/N",
 "ccaaId": "05",
@@ -4262,19 +4275,6 @@
 "provinceId": "03",
 "schedule": "L-S: 06:00-22:00; D: 07:00-15:00",
 "sign": "BP"
-},
-"10583": {
-"address": "CARRETERA PAMPLONA-IRUN KM. 17,3",
-"ccaaId": "15",
-"lat": 42.931806,
-"locality": "BURUTAIN",
-"lon": -1.608806,
-"municipality": "Anue",
-"postalCode": "31798",
-"province": "NAVARRA",
-"provinceId": "31",
-"schedule": "L-D: 24H",
-"sign": "MLC"
 },
 "10585": {
 "address": "CARRETERA ARCOS- ALGAR KM. 16,2",
@@ -12400,19 +12400,6 @@
 "provinceId": "35",
 "schedule": "L-D: 24H",
 "sign": "MOEVE"
-},
-"11459": {
-"address": "CARRETERA CA-270 KM. 1,1",
-"ccaaId": "06",
-"lat": 43.272972,
-"locality": "IRUZ",
-"lon": -3.935306,
-"municipality": "Santiurde de Toranzo",
-"postalCode": "39691",
-"province": "CANTABRIA",
-"provinceId": "39",
-"schedule": "L-S: 08:00-22:00; D: 09:00-22:00",
-"sign": "REPSOL"
 },
 "11460": {
 "address": "CALLE DEHESA DE LAS YEGUAS, 4",
@@ -23646,19 +23633,6 @@
 "schedule": "L-D: 24H",
 "sign": "L'AREA"
 },
-"12562": {
-"address": "PASEO ERMITA DEL SANTO, 80",
-"ccaaId": "13",
-"lat": 40.399583,
-"locality": "MADRID",
-"lon": -3.732944,
-"municipality": "Madrid",
-"postalCode": "28019",
-"province": "MADRID",
-"provinceId": "28",
-"schedule": "L-D: 07:00-22:00",
-"sign": "REPSOL BUTANO"
-},
 "12563": {
 "address": "CARRETERA N-320 KM. KM 43.100",
 "ccaaId": "07",
@@ -29027,6 +29001,19 @@
 "provinceId": "41",
 "schedule": "L-D: 24H",
 "sign": "MERCAOIL ENERGY"
+},
+"13025": {
+"address": "CARRETERA N-135 KM. 41",
+"ccaaId": "15",
+"lat": 42.977861,
+"locality": "AURIZBERRI / ESPINAL",
+"lon": -1.364,
+"municipality": "Erro",
+"postalCode": "31694",
+"province": "NAVARRA",
+"provinceId": "31",
+"schedule": "L-D: 24H",
+"sign": "LOW COST FUEL OIL"
 },
 "13026": {
 "address": "CALLE SOL (LA ESTRELLA), 4",
@@ -46773,19 +46760,6 @@
 "schedule": "L: 06:00-22:00",
 "sign": "CEPSA"
 },
-"14773": {
-"address": "CALLE ISAAC JIMENEZ, 3",
-"ccaaId": "13",
-"lat": 40.436528,
-"locality": "MADRID",
-"lon": -3.629889,
-"municipality": "Madrid",
-"postalCode": "28037",
-"province": "MADRID",
-"provinceId": "28",
-"schedule": "L-D: 24H",
-"sign": "MADRID WETAXI GLP"
-},
 "14774": {
 "address": "AVENIDA AVENIDA DE BALSICAS, 12",
 "ccaaId": "14",
@@ -49138,6 +49112,19 @@
 "provinceId": "17",
 "schedule": "L-D: 24H",
 "sign": "SEROIL ENERGY"
+},
+"14973": {
+"address": "AVENIDA CERRO DEL RUBAL, 1",
+"ccaaId": "13",
+"lat": 40.237583,
+"locality": "PARLA",
+"lon": -3.757778,
+"municipality": "Parla",
+"postalCode": "28980",
+"province": "MADRID",
+"provinceId": "28",
+"schedule": "L-D: 24H",
+"sign": "G.P.S. OIL"
 },
 "14974": {
 "address": "CALLE CERRADA-VO  EN  VILLAOBISPO-VO-, 2",
@@ -59994,19 +59981,6 @@
 "schedule": "L-D: 24H",
 "sign": "AREA DE SERVICIO DE LA PEZA"
 },
-"15993": {
-"address": "AVENIDA DE LOS EMIGRANTES, 1",
-"ccaaId": "07",
-"lat": 38.568361,
-"locality": "PUEBLA DEL PRINCIPE",
-"lon": -2.926611,
-"municipality": "Puebla del Príncipe",
-"postalCode": "13342",
-"province": "CIUDAD REAL",
-"provinceId": "13",
-"schedule": "L-D: 24H",
-"sign": "E.S. LOGAFUELL"
-},
 "15994": {
 "address": "CARRETERA A1075 KM. 1",
 "ccaaId": "01",
@@ -63217,19 +63191,6 @@
 "provinceId": "32",
 "schedule": "L-D: 07:00-23:00",
 "sign": "CEPSA"
-},
-"16244": {
-"address": "AUTOVIA M40 KM. 7,4",
-"ccaaId": "13",
-"lat": 40.458194,
-"locality": "MADRID",
-"lon": -3.61625,
-"municipality": "Madrid",
-"postalCode": "28042",
-"province": "MADRID",
-"provinceId": "28",
-"schedule": "L: 00:00-23:59",
-"sign": "MOLGAS"
 },
 "16245": {
 "address": "AVINGUDA CASTELL VELL, S/N",
@@ -81574,19 +81535,6 @@
 "schedule": "L-V: 07:00-19:00; S-D: 08:00-16:00",
 "sign": "CEPSA"
 },
-"2954": {
-"address": "CARRETERA C-35 KM. 66,667",
-"ccaaId": "09",
-"lat": 41.732806,
-"locality": "SANT FELIU DE BUIXALLEU",
-"lon": 2.600389,
-"municipality": "Sant Feliu de Buixalleu",
-"postalCode": "17451",
-"province": "GIRONA",
-"provinceId": "17",
-"schedule": "L-V: 06:00-22:00",
-"sign": "CEPSA"
-},
 "2955": {
 "address": "CARRETERA BV-5122 KM. 5,1",
 "ccaaId": "09",
@@ -81625,19 +81573,6 @@
 "provinceId": "17",
 "schedule": "L-D: 24H",
 "sign": "ZONA DIESEL"
-},
-"296": {
-"address": "CARRETERA CTRA. LC-444 KM. 2,7",
-"ccaaId": "12",
-"lat": 42.95725,
-"locality": "BAÑA (A)",
-"lon": -8.751222,
-"municipality": "Baña (A)",
-"postalCode": "15863",
-"province": "CORUÑA (A)",
-"provinceId": "15",
-"schedule": "L-D: 08:00-22:00",
-"sign": "CEPSA"
 },
 "2964": {
 "address": "AUTOPISTA C- 33 KM. 82,5",
@@ -88944,6 +88879,19 @@
 "provinceId": "03",
 "schedule": "L-D: 06:00-22:00",
 "sign": "CEPSA"
+},
+"3645": {
+"address": "CARRETERA N-340 KM. 1031",
+"ccaaId": "10",
+"lat": 40.359972,
+"locality": "SANTA MAGDALENA DE PULPIS",
+"lon": 0.3035,
+"municipality": "Santa Magdalena de Pulpis",
+"postalCode": "12597",
+"province": "CASTELLÓN / CASTELLÓ",
+"provinceId": "12",
+"schedule": "L-V: 08:00-16:00; S-D: 08:00-17:00",
+"sign": "ES ZARAGOZA"
 },
 "3646": {
 "address": "CARRETERA SAGUNTO-BURGOS KM. 19,6",
@@ -97343,19 +97291,6 @@
 "schedule": "L-D: 24H",
 "sign": "REPSOL"
 },
-"441": {
-"address": "CTRA. AC-260 SERGUDE-BOQUEIXON km 4.5",
-"ccaaId": "12",
-"lat": 42.837417,
-"locality": "SERGUDE",
-"lon": -8.443278,
-"municipality": "Boqueixón",
-"postalCode": "15881",
-"province": "CORUÑA (A)",
-"provinceId": "15",
-"schedule": "L-D: 07:00-23:00",
-"sign": "GASOLEOS SAN BENITO"
-},
 "4410": {
 "address": "CARRETERA M 313 KM. 50",
 "ccaaId": "07",
@@ -104571,19 +104506,6 @@
 "schedule": "L-D: 24H",
 "sign": "BALLENOIL"
 },
-"5098": {
-"address": "CALLE EXTRAMUROS, S/N",
-"ccaaId": "07",
-"lat": 40.123889,
-"locality": "BARAJAS DE MELO",
-"lon": -2.9085,
-"municipality": "Barajas de Melo",
-"postalCode": "16460",
-"province": "CUENCA",
-"provinceId": "16",
-"schedule": "L-D: 07:00-21:00",
-"sign": "REPSOL"
-},
 "51": {
 "address": "CARRETERA N-124 KM. 35",
 "ccaaId": "16",
@@ -106950,19 +106872,6 @@
 "schedule": "L-D: 24H",
 "sign": "MOEVE"
 },
-"5312": {
-"address": "CARRETERA A-30 KM. 328,2",
-"ccaaId": "07",
-"lat": 38.417306,
-"locality": "HELLIN",
-"lon": -1.571667,
-"municipality": "Hellín",
-"postalCode": "02400",
-"province": "ALBACETE",
-"provinceId": "02",
-"schedule": "L-D: 06:00-22:00",
-"sign": "CEPSA"
-},
 "5313": {
 "address": "CALLE HERMANOS FALCÓ, 2",
 "ccaaId": "07",
@@ -108170,19 +108079,6 @@
 "province": "TOLEDO",
 "provinceId": "45",
 "schedule": "L-V: 06:00-22:00; S-D: 07:00-14:00",
-"sign": "REPSOL"
-},
-"5447": {
-"address": "CALLE REAL DE ABAJO, S/N",
-"ccaaId": "07",
-"lat": 39.574111,
-"locality": "YEBENES (LOS)",
-"lon": -3.867389,
-"municipality": "Yébenes (Los)",
-"postalCode": "45470",
-"province": "TOLEDO",
-"provinceId": "45",
-"schedule": "L-D: 07:00-21:00",
 "sign": "REPSOL"
 },
 "5448": {
@@ -118910,19 +118806,6 @@
 "schedule": "L-D: 24H",
 "sign": "ANDAMUR \"GUARROMAN\""
 },
-"6458": {
-"address": "CARRETERA A-6050 KM. 29",
-"ccaaId": "01",
-"lat": 37.600556,
-"locality": "VALDEPEÑAS DE JAEN",
-"lon": -3.812056,
-"municipality": "Valdepeñas de Jaén",
-"postalCode": "23150",
-"province": "JAÉN",
-"provinceId": "23",
-"schedule": "L-D: 07:00-22:00",
-"sign": "ESTACION DE SERVICIO ORTEGA"
-},
 "6459": {
 "address": "AUTOVIA DE ANDALUCIA km 259,1",
 "ccaaId": "01",
@@ -126876,7 +126759,7 @@
 "postalCode": "29640",
 "province": "MÁLAGA",
 "provinceId": "29",
-"schedule": "J: 08:00-16:30; V: 09:00-16:30; S-D: 07:30-22:00",
+"schedule": "L: 07:00-22:00; J: 08:00-16:30; V: 09:00-16:30; S-D: 07:30-22:00",
 "sign": "CEPSA"
 },
 "7191": {
@@ -128036,19 +127919,6 @@
 "schedule": "L-D: 24H",
 "sign": "CEPSA"
 },
-"7298": {
-"address": "CARRETERA AUTONOMICA 364 KM. 41",
-"ccaaId": "01",
-"lat": 37.285056,
-"locality": "MARCHENA",
-"lon": -5.441778,
-"municipality": "Marchena",
-"postalCode": "41620",
-"province": "SEVILLA",
-"provinceId": "41",
-"schedule": "L-V: 07:00-15:00",
-"sign": "CEPSA"
-},
 "7299": {
 "address": "TRAVESÍA SAN IGNACIO, 37,3",
 "ccaaId": "01",
@@ -128725,19 +128595,6 @@
 "schedule": "L-D: 07:00-23:00",
 "sign": "REPSOL"
 },
-"7363": {
-"address": "CARRETERA A-394 KM. 18",
-"ccaaId": "01",
-"lat": 37.189139,
-"locality": "UTRERA",
-"lon": -5.765528,
-"municipality": "Utrera",
-"postalCode": "41710",
-"province": "SEVILLA",
-"provinceId": "41",
-"schedule": "L-D: 06:00-22:00",
-"sign": "PETRONOR"
-},
 "7364": {
 "address": "AVENIDA BLAS INFANTE, 41",
 "ccaaId": "01",
@@ -128840,19 +128697,6 @@
 "province": "SEVILLA",
 "provinceId": "41",
 "schedule": "L-S: 07:00-21:00",
-"sign": "REPSOL"
-},
-"7375": {
-"address": "CALLE COLON, 9",
-"ccaaId": "01",
-"lat": 37.080361,
-"locality": "CORONIL (EL)",
-"lon": -5.635361,
-"municipality": "Coronil (El)",
-"postalCode": "41760",
-"province": "SEVILLA",
-"provinceId": "41",
-"schedule": "L-S: 06:00-21:00; D: 06:00-14:00",
 "sign": "REPSOL"
 },
 "7377": {
@@ -144572,19 +144416,6 @@
 "schedule": "L-D: 24H",
 "sign": "AGRICOLA SAN JOSE ALCASSER COOP.V."
 },
-"9334": {
-"address": "DISEMINADO CARRETERA DE MULA, 4",
-"ccaaId": "14",
-"lat": 37.995472,
-"locality": "PLIEGO",
-"lon": -1.507139,
-"municipality": "Pliego",
-"postalCode": "30176",
-"province": "MURCIA",
-"provinceId": "30",
-"schedule": "L-D: 24H",
-"sign": "LA VEGA DE PLIEGO"
-},
 "9335": {
 "address": "CTRA N 340 KM 146.7 ESQUINA MA 546",
 "ccaaId": "01",
@@ -147652,19 +147483,6 @@
 "provinceId": "33",
 "schedule": "L-S: 06:30-22:30; D: 07:30-22:30",
 "sign": "GALP"
-},
-"9703": {
-"address": "CAMINO PILON, 2",
-"ccaaId": "07",
-"lat": 39.963417,
-"locality": "CASAR DE TALAVERA (EL)",
-"lon": -4.91925,
-"municipality": "Talavera de la Reina",
-"postalCode": "45614",
-"province": "TOLEDO",
-"provinceId": "45",
-"schedule": "L-D: 06:00-23:00",
-"sign": "VALCARCE"
 },
 "9704": {
 "address": "CTRA. PALENCIA-ORENSE km 2,00",
